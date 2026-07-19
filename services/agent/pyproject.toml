@@ -1,0 +1,19 @@
+[project]
+name = "matrix-docs-agent"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi",
+    "langgraph",
+    "matrix-agent-api",
+    "pydantic-settings",
+    "structlog",
+    "uvicorn[standard]",
+]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+matrix-agent-api = { workspace = true }

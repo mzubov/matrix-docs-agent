@@ -1,0 +1,1 @@
+"""UI configuration (pydantic-settings)."""

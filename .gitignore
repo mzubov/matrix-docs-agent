@@ -1,0 +1,58 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# === Virtual environments ===
+.venv/
+venv/
+env/
+
+# === uv ===
+# uv.lock is intentionally committed — do not ignore it
+# .python-version is intentionally committed — do not ignore it
+
+# === Testing ===
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+
+# === Linting / formatting ===
+.ruff_cache/
+
+# === Type checking ===
+.pyright/
+.mypy_cache/
+
+# === Secrets / environment ===
+.env
+.env.local
+.env.*.local
+
+# === Logs ===
+*.log
+logs/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Claude Code ===
+.claude/settings.local.json
+
+# === Editors ===
+*.swp
+*.swo
+*~
+.idea/
+*.iml

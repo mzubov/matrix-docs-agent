@@ -1,0 +1,62 @@
+[project]
+name = "matrix-docs-agent-workspace"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "services/agent",
+    "services/streamlit",
+    "packages/agent_api",
+]
+
+[dependency-groups]
+# The workspace members are included so a plain `uv sync` installs all three
+# packages (editable) into the root environment, making `uv run pytest` /
+# `uv run pyright` work across the whole workspace.
+dev = [
+    "pip-audit",
+    "pyright",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "matrix-docs-agent",
+    "matrix-docs-ui",
+    "matrix-agent-api",
+]
+
+[tool.uv.sources]
+matrix-docs-agent = { workspace = true }
+matrix-docs-ui = { workspace = true }
+matrix-agent-api = { workspace = true }
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+include = [
+    "services/agent/src",
+    "services/agent/tests",
+    "services/streamlit/src",
+    "services/streamlit/tests",
+    "packages/agent_api/src",
+    "packages/agent_api/tests",
+    "scripts",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "--strict-markers --strict-config --import-mode=importlib"
+testpaths = [
+    "services/agent/tests",
+    "services/streamlit/tests",
+    "packages/agent_api/tests",
+]
