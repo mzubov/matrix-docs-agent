@@ -17,13 +17,13 @@ COPY services/streamlit/pyproject.toml services/streamlit/
 
 # Sync only the UI package (and its workspace deps).
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project --package matrix-docs-ui
+    uv sync --frozen --no-dev --no-install-project --package matrix-docs-ui
 
 # Copy sources and install the project itself.
 COPY packages/agent_api/ packages/agent_api/
 COPY services/streamlit/ services/streamlit/
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --package matrix-docs-ui
+    uv sync --frozen --no-dev --package matrix-docs-ui
 
 EXPOSE 8501
 CMD ["streamlit", "run", "services/streamlit/src/matrix_docs_ui/app.py", \

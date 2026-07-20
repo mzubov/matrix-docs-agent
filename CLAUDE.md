@@ -79,7 +79,7 @@ The assistant is intended for developers building Matrix clients, bots, applicat
 │   └── questions.jsonl
 │
 ├── scripts/
-│   ├── ingest.py
+│   ├── setup-models.sh
 │   └── load_test.py
 │
 └── artifacts/
@@ -89,7 +89,48 @@ The assistant is intended for developers building Matrix clients, bots, applicat
 
 ## Commands
 
-!TODO: add commands here
+Environment (installs all workspace members + the `ingest` and `notebooks` groups
+via `default-groups`):
+
+```bash
+uv sync
+```
+
+Data ingestion — build the RAG corpus (needs Ollama running; see below):
+
+```bash
+uv run python -m ingestion fetch   # download the pinned rendered spec pages
+uv run python -m ingestion build   # extract -> chunk -> index into ChromaDB
+```
+
+Prebuilt index — skip the slow embedding build / publish after a rebuild:
+
+```bash
+./scripts/download-index.sh   # fetch + verify + unpack the released index
+./scripts/publish-index.sh    # maintainer: upload data/index as a GitHub Release asset
+```
+
+Notebooks — Jupytext-paired `.py:percent` sources under `notebooks/`:
+
+```bash
+uv run jupytext --sync notebooks/01_corpus_exploration.py   # regenerate the .ipynb
+uv run jupyter lab                                          # edit/run notebooks
+```
+
+Services (Ollama + agent + UI). First-time — download the models into the volume:
+
+```bash
+cp .env.example .env
+docker compose up -d ollama
+./scripts/setup-models.sh   # pulls GENERATION_MODEL (qwen3:4b) + EMBEDDING_MODEL (embeddinggemma)
+docker compose up -d
+```
+
+Normal startup (models persist in the `ollama-data` volume):
+
+```bash
+docker compose up -d
+```
 
 Quality gate — run before treating any change as complete:
 
@@ -104,8 +145,8 @@ uv run ruff check . --fix && uv run ruff format . && uv run pyright && uv run py
 
 ## Testing
 
-- **Tests are mandatory for every change.** All new or changed code ships with tests in the same PR — a patch without tests is not done. Test-first is the default working style: write the test before or alongside the code when the contract is clear; relax the ordering (never the requirement) only for trivial wiring or exploratory spikes. See decision `0022`.
-- Coverage target is **90%**. The enforcing `--cov-fail-under=90` gate is adopted but switched on only once the existing Phase 0 skeleton is backfilled to threshold (see `0022`); until then the 90% bar applies to all new code by policy.
+- **Tests are mandatory for every change.** All new or changed code ships with tests in the same PR — a patch without tests is not done. Test-first is the default working style: write the test before or alongside the code when the contract is clear; relax the ordering (never the requirement) only for trivial wiring or exploratory spikes.
+- Coverage target is **90%**. The enforcing `--cov-fail-under=90` gate is adopted but switched on only once the existing skeleton is backfilled to threshold; until then the 90% bar applies to all new code by policy.
 - pytest only. Fast deterministic tests in `tests/unit/`, boundary tests in `tests/integration/`.
 - Mock external APIs and LLM calls by default; real calls only in explicit integration/eval tests.
 - Evals start as deterministic pytest regression checks (tool-call correctness, intent, schema validity, refusal behavior). No LLM-as-judge initially.
