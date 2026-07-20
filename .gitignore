@@ -19,6 +19,20 @@ env/
 # uv.lock is intentionally committed — do not ignore it
 # .python-version is intentionally committed — do not ignore it
 
+# === Data corpus (downloaded / generated — not committed; keep the dirs) ===
+data/raw/*
+data/processed/*
+data/index/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/index/.gitkeep
+
+# === Jupyter ===
+.ipynb_checkpoints/
+# Jupytext-paired `.py:percent` sources are the source of truth; the `.ipynb`
+# twins are regenerated with `uv run jupytext --sync notebooks/<name>.py`.
+notebooks/*.ipynb
+
 # === Testing ===
 .coverage
 .coverage.*

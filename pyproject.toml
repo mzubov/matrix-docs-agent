@@ -6,6 +6,10 @@ dependencies = []
 
 [tool.uv]
 package = false
+# Local development provisions the whole toolchain: the workspace members plus
+# the ingestion pipeline and notebook tooling. These extra groups are dev-only
+# and never enter the service images (the Dockerfiles sync per-package + --no-dev).
+default-groups = ["dev", "ingest", "notebooks"]
 
 [tool.uv.workspace]
 members = [
@@ -29,6 +33,36 @@ dev = [
     "matrix-docs-ui",
     "matrix-agent-api",
 ]
+# Data-ingestion pipeline (`ingestion/` package). These are
+# build-time/offline dependencies for producing the RAG corpus — deliberately kept
+# out of the agent/UI service images. Retrieval-time clients (chroma/ollama) will be
+# added to the agent package separately when query-side RAG is wired up.
+ingest = [
+    "httpx",
+    "pydantic",
+    "pyyaml",
+    "python-frontmatter",
+    "markdown-it-py",
+    "tenacity",
+    "beautifulsoup4",
+    "lxml",
+    "markdownify",
+    "typer",
+    "langchain-text-splitters",
+    "langchain-chroma",
+    "langchain-ollama",
+]
+# Exploration & evaluation notebooks (Jupytext paired `.py:percent` sources under
+# `notebooks/`). Never shipped in any container.
+notebooks = [
+    "jupyterlab",
+    "jupytext",
+    "nbconvert",
+    "ipykernel",
+    "pandas",
+    "matplotlib",
+    "requests",
+]
 
 [tool.uv.sources]
 matrix-docs-agent = { workspace = true }
@@ -38,6 +72,14 @@ matrix-agent-api = { workspace = true }
 [tool.ruff]
 target-version = "py313"
 line-length = 100
+# Notebooks are hand-authored exploration logs (Jupytext `py:percent`); leave their
+# formatting and lint entirely to their author — ruff must not touch them.
+extend-exclude = ["notebooks"]
+
+[tool.jupytext]
+# Pair every notebook with a plain-text `py:percent` twin so Git diffs stay clean
+# and coding agents edit the `.py`. Run `uv run jupytext --sync notebooks/<name>`.
+formats = "ipynb,py:percent"
 
 [tool.pyright]
 pythonVersion = "3.13"
@@ -50,13 +92,19 @@ include = [
     "packages/agent_api/src",
     "packages/agent_api/tests",
     "scripts",
+    "ingestion",
+    "tests/ingestion",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 addopts = "--strict-markers --strict-config --import-mode=importlib"
+# Put the repo root first so the top-level `ingestion` package resolves (and is not
+# shadowed by the `tests/ingestion` test package under importlib import mode).
+pythonpath = ["."]
 testpaths = [
     "services/agent/tests",
     "services/streamlit/tests",
     "packages/agent_api/tests",
+    "tests/ingestion",
 ]

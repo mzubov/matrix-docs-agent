@@ -17,13 +17,13 @@ COPY services/streamlit/pyproject.toml services/streamlit/
 
 # Sync only the agent package (and its workspace deps).
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project --package matrix-docs-agent
+    uv sync --frozen --no-dev --no-install-project --package matrix-docs-agent
 
 # Copy sources and install the project itself.
 COPY packages/agent_api/ packages/agent_api/
 COPY services/agent/ services/agent/
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --package matrix-docs-agent
+    uv sync --frozen --no-dev --package matrix-docs-agent
 
 EXPOSE 8000
 CMD ["uvicorn", "matrix_docs_agent.main:app", "--host", "0.0.0.0", "--port", "8000"]

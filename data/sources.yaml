@@ -1,0 +1,84 @@
+# Matrix specification ingestion manifest.
+#
+# The corpus is pinned to an exact spec release and defined as an explicit list of
+# rendered pages (no crawler). `main` is the unstable spec and must not be used.
+# Proposals, changelogs, attic/ and meta/ are deliberately excluded.
+#
+# Pages are grouped into three corpora used for retrieval filtering:
+#   core          - general + per-API-family specification prose
+#   room_versions - per-room-version rules (heavily near-duplicated; down-ranked)
+#   cryptography  - dense Olm/Megolm ratchet specs (specialized retrieval)
+
+spec:
+  repository: matrix-org/matrix-spec
+  git_ref: v1.19
+  base_url: https://spec.matrix.org/v1.19
+
+pages:
+  # --- core: API families + shared appendices ---
+  - path: /
+    corpus: core
+  - path: /client-server-api/
+    corpus: core
+    api_family: client-server
+  - path: /server-server-api/
+    corpus: core
+    api_family: server-server
+  - path: /application-service-api/
+    corpus: core
+    api_family: application-service
+  - path: /identity-service-api/
+    corpus: core
+    api_family: identity-service
+  - path: /push-gateway-api/
+    corpus: core
+    api_family: push-gateway
+  - path: /appendices/
+    corpus: core
+
+  # --- room_versions: overview + v1..v12 ---
+  # (room versions are protocol compatibility versions, not spec releases)
+  - path: /rooms/
+    corpus: room_versions
+  - path: /rooms/v1/
+    corpus: room_versions
+    room_version: "1"
+  - path: /rooms/v2/
+    corpus: room_versions
+    room_version: "2"
+  - path: /rooms/v3/
+    corpus: room_versions
+    room_version: "3"
+  - path: /rooms/v4/
+    corpus: room_versions
+    room_version: "4"
+  - path: /rooms/v5/
+    corpus: room_versions
+    room_version: "5"
+  - path: /rooms/v6/
+    corpus: room_versions
+    room_version: "6"
+  - path: /rooms/v7/
+    corpus: room_versions
+    room_version: "7"
+  - path: /rooms/v8/
+    corpus: room_versions
+    room_version: "8"
+  - path: /rooms/v9/
+    corpus: room_versions
+    room_version: "9"
+  - path: /rooms/v10/
+    corpus: room_versions
+    room_version: "10"
+  - path: /rooms/v11/
+    corpus: room_versions
+    room_version: "11"
+  - path: /rooms/v12/
+    corpus: room_versions
+    room_version: "12"
+
+  # --- cryptography: Olm/Megolm ratchets ---
+  - path: /olm-megolm/olm/
+    corpus: cryptography
+  - path: /olm-megolm/megolm/
+    corpus: cryptography
