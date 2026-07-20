@@ -1649,6 +1649,9 @@ version = "0.1.0"
 source = { editable = "services/agent" }
 dependencies = [
     { name = "fastapi" },
+    { name = "httpx" },
+    { name = "langchain-core" },
+    { name = "langchain-ollama" },
     { name = "langgraph" },
     { name = "matrix-agent-api" },
     { name = "pydantic-settings" },
@@ -1659,6 +1662,9 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi" },
+    { name = "httpx" },
+    { name = "langchain-core" },
+    { name = "langchain-ollama" },
     { name = "langgraph" },
     { name = "matrix-agent-api", editable = "packages/agent_api" },
     { name = "pydantic-settings" },
