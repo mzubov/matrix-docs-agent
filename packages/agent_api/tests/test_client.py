@@ -99,7 +99,7 @@ async def test_chat_success() -> None:
         return httpx.Response(200, json={"run_id": "r1", "answer": "Hello"})
 
     async with _mock_client(httpx.MockTransport(handler)) as client:
-        response = await client.chat(ChatRequest(message="hi"))
+        response = await client.chat(ChatRequest(message="hi", conversation_id="c1"))
     assert response.answer == "Hello"
 
 
@@ -111,7 +111,7 @@ async def test_chat_error_body_mapped() -> None:
     )
     async with _mock_client(transport) as client:
         with pytest.raises(AgentAPIError) as exc_info:
-            await client.chat(ChatRequest(message="hi"))
+            await client.chat(ChatRequest(message="hi", conversation_id="c1"))
     assert exc_info.value.status_code == 502
     assert exc_info.value.error.code == "upstream_error"
 
@@ -120,7 +120,7 @@ async def test_chat_unparseable_error_body() -> None:
     transport = httpx.MockTransport(lambda request: httpx.Response(500, text="oops"))
     async with _mock_client(transport) as client:
         with pytest.raises(AgentAPIError) as exc_info:
-            await client.chat(ChatRequest(message="hi"))
+            await client.chat(ChatRequest(message="hi", conversation_id="c1"))
     assert exc_info.value.error.code == "internal_error"
 
 
@@ -132,7 +132,7 @@ async def test_stream_success() -> None:
         )
 
     async with _mock_client(httpx.MockTransport(handler)) as client:
-        events = await _collect(client.stream(ChatRequest(message="hi")))
+        events = await _collect(client.stream(ChatRequest(message="hi", conversation_id="c1")))
     assert [e.type for e in events] == ["run_started", "token", "token", "run_completed"]
 
 
@@ -144,4 +144,4 @@ async def test_stream_http_error_raises() -> None:
     )
     async with _mock_client(transport) as client:
         with pytest.raises(AgentAPIError):
-            await _collect(client.stream(ChatRequest(message="hi")))
+            await _collect(client.stream(ChatRequest(message="hi", conversation_id="c1")))

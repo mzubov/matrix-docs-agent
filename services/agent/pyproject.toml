@@ -8,6 +8,7 @@ dependencies = [
     "langchain-core",
     "langchain-ollama",
     "langgraph",
+    "langgraph-checkpoint-sqlite",
     "matrix-agent-api",
     "pydantic-settings",
     "structlog",

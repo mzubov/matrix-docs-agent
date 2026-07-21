@@ -2,8 +2,9 @@
 
 A minimal ChatGPT/Claude-style prototype: a sidebar listing chats with a
 "New chat" button, a central message history, and a bottom input that streams
-the agent's answer token-by-token. Chats live in `st.session_state` only
-(the agent service is stateless), so prior turns are sent on every request.
+the agent's answer token-by-token. The UI renders from `st.session_state`; the
+agent holds conversation memory server-side keyed by the chat id, so each turn
+sends only the new message and its `conversation_id`.
 
 The pure state helpers operate on a plain `MutableMapping` so they can be
 unit-tested without a Streamlit runtime; `main()` passes `st.session_state`.
@@ -94,13 +95,13 @@ def main() -> None:
             st.markdown(message["content"])
 
     if prompt := st.chat_input("Ask about the Matrix protocol…", max_chars=MAX_MESSAGE_CHARS):
-        # Capture prior turns BEFORE appending the current message.
-        history = client.to_history(chat["messages"])
+        # The chat id doubles as the server-side conversation/thread id.
+        conversation_id = st.session_state["current_id"]
         add_message(chat, "user", prompt)
         with st.chat_message("user"):
             st.markdown(prompt)
 
-        request = client.build_request(prompt, history)
+        request = client.build_request(prompt, conversation_id)
         with st.chat_message("assistant"):
             placeholder = st.empty()
             parts: list[str] = []
@@ -121,8 +122,7 @@ def main() -> None:
         if chat["messages"][-1]["role"] == "assistant":
             log.info(
                 "message_processed",
-                chat_id=st.session_state["current_id"],
-                history_len=len(history),
+                conversation_id=conversation_id,
                 message_chars=len(prompt),
                 answer_chars=len(chat["messages"][-1]["content"]),
             )

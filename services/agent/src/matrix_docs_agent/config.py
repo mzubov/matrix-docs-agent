@@ -16,5 +16,7 @@ class AgentSettings(BaseSettings):
     generation_model: str = "qwen3:4b-instruct"
     # Cap generated tokens so a runaway answer can't stall the CPU backend.
     generation_num_predict: int = 512
+    # SQLite file backing the LangGraph checkpointer (per-conversation memory).
+    checkpoint_db_path: str = "data/checkpoints.sqlite"
     log_level: str = "info"
     log_format: Literal["json", "console"] = "json"

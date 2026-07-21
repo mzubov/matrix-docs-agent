@@ -21,7 +21,9 @@ async def _stream_events(client: httpx.AsyncClient, payload: dict) -> list[Agent
 
 
 async def test_stream_round_trip(client: httpx.AsyncClient) -> None:
-    events = await _stream_events(client, {"message": "What is a homeserver?"})
+    events = await _stream_events(
+        client, {"message": "What is a homeserver?", "conversation_id": "c1"}
+    )
 
     assert isinstance(events[0], RunStartedEvent)
     assert isinstance(events[-1], RunCompletedEvent)
@@ -33,5 +35,5 @@ async def test_stream_round_trip(client: httpx.AsyncClient) -> None:
 
 
 async def test_stream_invalid_body_rejected(client: httpx.AsyncClient) -> None:
-    response = await client.post("/v1/chat/stream", json={"message": ""})
+    response = await client.post("/v1/chat/stream", json={"message": "", "conversation_id": "c1"})
     assert response.status_code == 422

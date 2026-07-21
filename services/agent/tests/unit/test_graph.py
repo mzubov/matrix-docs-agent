@@ -9,6 +9,8 @@ from langchain_core.messages import (
     HumanMessage,
     SystemMessage,
 )
+from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.memory import MemorySaver
 
 from matrix_docs_agent.agent.graph import build_graph
 from matrix_docs_agent.agent.prompts import SYSTEM_PROMPT
@@ -52,3 +54,30 @@ async def test_system_prompt_prepended_and_history_preserved() -> None:
     assert isinstance(call[0], SystemMessage)
     assert call[0].text == SYSTEM_PROMPT
     assert [m.text for m in call[1:]] == [m.text for m in history]
+
+
+async def test_checkpointer_accumulates_history_per_thread() -> None:
+    graph = build_graph(
+        GenericFakeChatModel(messages=iter([AIMessage(content="one"), AIMessage(content="two")])),
+        MemorySaver(),
+    )
+    config: RunnableConfig = {"configurable": {"thread_id": "t1"}}
+
+    await graph.ainvoke({"messages": [HumanMessage(content="first")]}, config=config)
+    state = await graph.ainvoke({"messages": [HumanMessage(content="second")]}, config=config)
+
+    assert [m.content for m in state["messages"]] == ["first", "one", "second", "two"]
+
+
+async def test_checkpointer_isolates_threads() -> None:
+    graph = build_graph(
+        GenericFakeChatModel(messages=iter([AIMessage(content="one"), AIMessage(content="two")])),
+        MemorySaver(),
+    )
+
+    t1_config: RunnableConfig = {"configurable": {"thread_id": "t1"}}
+    t2_config: RunnableConfig = {"configurable": {"thread_id": "t2"}}
+    await graph.ainvoke({"messages": [HumanMessage(content="in t1")]}, config=t1_config)
+    state = await graph.ainvoke({"messages": [HumanMessage(content="in t2")]}, config=t2_config)
+
+    assert [m.content for m in state["messages"]] == ["in t2", "two"]
