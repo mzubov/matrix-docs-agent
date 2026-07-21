@@ -1,12 +1,12 @@
 """App-level error handlers and SQLite-checkpointer wiring."""
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx
 from fastapi import Request
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import AIMessage
+from langchain_core.language_models import BaseChatModel
 
 from matrix_agent_api import ChatResponse, ErrorResponse
 from matrix_docs_agent.application.chat_service import UpstreamLLMError
@@ -16,6 +16,7 @@ from matrix_docs_agent.main import (
     _upstream_error_handler,
     create_app,
 )
+from matrix_docs_agent.rag.retriever import Retriever
 
 
 def _request() -> Request:
@@ -45,9 +46,14 @@ async def test_internal_handler_returns_500_without_details() -> None:
     assert "secret" not in body.error.message
 
 
-async def test_sqlite_checkpointer_boots_and_persists(tmp_path: Path) -> None:
+async def test_sqlite_checkpointer_boots_and_persists(
+    tmp_path: Path,
+    make_agent_model: Callable[..., BaseChatModel],
+    make_fake_retriever: Callable[..., Retriever],
+) -> None:
     # No injected checkpointer -> the app opens a real SQLite saver on disk,
-    # creating parent dirs and tables, and serves a chat turn end to end.
+    # creating parent dirs and tables, and serves a chat turn end to end. The
+    # model and retriever are injected to keep the turn off the network.
     db_path = tmp_path / "nested" / "checkpoints.sqlite"
     settings = AgentSettings(
         _env_file=None,  # pyright: ignore[reportCallIssue]
@@ -55,8 +61,11 @@ async def test_sqlite_checkpointer_boots_and_persists(tmp_path: Path) -> None:
         checkpoint_db_path=str(db_path),
         log_format="console",
     )
-    model = GenericFakeChatModel(messages=iter([AIMessage(content="ok")]))
-    app = create_app(settings=settings, chat_model=model)
+    app = create_app(
+        settings=settings,
+        chat_model=make_agent_model(["ok"]),
+        retriever=make_fake_retriever([]),
+    )
 
     async with app.router.lifespan_context(app):
         transport = httpx.ASGITransport(app=app)

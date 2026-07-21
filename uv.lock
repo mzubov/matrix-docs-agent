@@ -1673,6 +1673,7 @@ source = { editable = "services/agent" }
 dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "langchain-chroma" },
     { name = "langchain-core" },
     { name = "langchain-ollama" },
     { name = "langgraph" },
@@ -1687,6 +1688,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "langchain-chroma" },
     { name = "langchain-core" },
     { name = "langchain-ollama" },
     { name = "langgraph" },

@@ -86,10 +86,10 @@ No paid APIs are used. An **Ollama** container serves both models over HTTP (cal
 
 | Role | Model | Approx. download |
 | --- | --- | --- |
-| Generation | `qwen3:4b-instruct` (Q4) | ~2.5 GB |
+| Generation | `granite3.1-moe:1b` | ~1.4 GB |
 | Embeddings | `embeddinggemma` | ~622 MB |
 
-These are the exact tags the functional and performance evaluations are run against. `qwen3:4b-instruct` is a 4B **non-thinking** instruct model, chosen so answers stay interactive on a CPU laptop (developed/tested on a 12th-gen Core i7 / 32 GB RAM): the thinking-enabled `qwen3:4b` generates a large hidden chain-of-thought before the first visible token, which pushes a one-sentence answer to ~100 s on CPU, whereas the instruct variant answers the same question in ~20 s. Generated tokens are capped (`GENERATION_NUM_PREDICT=512`) and the model is kept resident between requests (`OLLAMA_KEEP_ALIVE=30m`). Ollama is run with an 8K context and single-request concurrency (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=1`) to keep latency and memory in check. Under inference expect high CPU use, running fans, and a warm chassis.
+`granite3.1-moe:1b` is the fastest model on CPU by a wide margin (MoE, ~400M active params); see [docs/model-benchmark.md](docs/model-benchmark.md) for the comparison. Chosen for a fast dev/test loop; answer quality is not yet evaluated. Generated tokens are capped (`GENERATION_NUM_PREDICT=512`) and the model is kept resident (`OLLAMA_KEEP_ALIVE=30m`); Ollama runs with an 8K context and single-request concurrency (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=1`).
 
 **First-time setup** (needs internet; weights download into the persistent `ollama-data` volume):
 

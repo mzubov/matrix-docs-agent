@@ -18,6 +18,8 @@ from matrix_docs_agent.application.chat_service import ChatService, UpstreamLLME
 from matrix_docs_agent.config import AgentSettings
 from matrix_docs_agent.infrastructure.llm import build_chat_model
 from matrix_docs_agent.infrastructure.logging import configure_logging
+from matrix_docs_agent.rag.retriever import ChromaRetriever, Retriever
+from matrix_docs_agent.rag.subgraph import build_rag_subgraph
 
 log = structlog.get_logger(__name__)
 
@@ -49,23 +51,39 @@ def create_app(
     settings: AgentSettings | None = None,
     chat_model: BaseChatModel | None = None,
     checkpointer: BaseCheckpointSaver | None = None,
+    retriever: Retriever | None = None,
 ) -> FastAPI:
-    """App factory; tests inject settings, a fake chat model, and a checkpointer.
+    """App factory; tests inject settings, a fake chat model, checkpointer, retriever.
 
     In production the checkpointer is a SQLite saver opened for the app's
-    lifetime; tests pass an in-memory `MemorySaver` to avoid touching disk.
+    lifetime and the retriever opens the built Chroma index; tests pass an
+    in-memory `MemorySaver` and a fake retriever to avoid touching disk/network.
     """
     app_settings = settings or AgentSettings()
     configure_logging(app_settings.log_level, app_settings.log_format)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        # Built once per process; ChatOllama construction does no I/O.
+        # Built once per process; ChatOllama / Chroma construction does no network I/O.
         model = chat_model or build_chat_model(app_settings)
+        read_path = retriever or ChromaRetriever.from_settings(app_settings)
+        rag_subgraph = build_rag_subgraph(
+            read_path,
+            top_k=app_settings.retrieval_top_k,
+            relevance_threshold=app_settings.retrieval_relevance_threshold,
+            max_attempts=app_settings.rag_max_attempts,
+        )
         async with AsyncExitStack() as stack:
             saver = checkpointer or await _open_sqlite_saver(app_settings, stack)
             app.state.settings = app_settings
-            app.state.chat_service = ChatService(build_graph(model, saver))
+            app.state.chat_service = ChatService(
+                build_graph(
+                    model,
+                    rag_subgraph,
+                    saver,
+                    relevance_threshold=app_settings.retrieval_relevance_threshold,
+                )
+            )
             log.info(
                 "agent_started",
                 generation_model=app_settings.generation_model,

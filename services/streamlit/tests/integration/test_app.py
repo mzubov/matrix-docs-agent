@@ -9,9 +9,15 @@ from streamlit.testing.v1 import AppTest
 from matrix_agent_api import (
     AgentAPIError,
     AgentEvent,
+    CitationStatusEvent,
     ErrorInfo,
+    PlanEvent,
+    PlanTask,
+    RetrievalEvent,
     RunCompletedEvent,
     RunStartedEvent,
+    SourceRef,
+    StageEvent,
     TokenEvent,
 )
 from matrix_docs_ui import client
@@ -37,6 +43,43 @@ def test_happy_path_streams_answer(monkeypatch: pytest.MonkeyPatch) -> None:
     assert chat["messages"][1]["content"] == "Hello world"
     assert chat["title"] == "what is matrix?"
     assert any("Hello world" in md.value for md in at.markdown)
+
+
+def _rich_stream(*_args: object, **_kwargs: object) -> Iterator[AgentEvent]:
+    yield RunStartedEvent(run_id="r1")
+    yield StageEvent(run_id="r1", node="route_request", status="started")
+    yield PlanEvent(run_id="r1", tasks=[PlanTask(id="t1", objective="find homeserver def")])
+    yield StageEvent(run_id="r1", node="synthesize_answer", status="started")
+    yield RetrievalEvent(run_id="r1", task_id="t1", chunk_count=2, status="strong")
+    yield TokenEvent(run_id="r1", text="A homeserver. [E1]")
+    yield CitationStatusEvent(
+        run_id="r1",
+        passed=True,
+        sources=[
+            SourceRef(
+                title="Homeserver",
+                section="Client-Server API > Homeserver",
+                source_url="https://spec.matrix.org/v1.19/#homeserver",
+            )
+        ],
+    )
+    yield RunCompletedEvent(run_id="r1", answer="A homeserver. [E1]")
+
+
+def test_progress_and_sources_render(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(client, "stream_events", _rich_stream)
+    at = AppTest.from_file(APP_PATH).run()
+    at.chat_input[0].set_value("what is a homeserver?").run()
+
+    assert not at.exception
+    chat = at.session_state["chats"][at.session_state["current_id"]]
+    assert chat["messages"][1]["content"] == "A homeserver. [E1]"
+    # Progress steps and plan objectives render as captions.
+    captions = [c.value for c in at.caption]
+    assert any("Routing the question" in c for c in captions)
+    assert any("find homeserver def" in c for c in captions)
+    # The resolved source link renders in the sources expander.
+    assert any("spec.matrix.org" in md.value for md in at.markdown)
 
 
 def test_error_path_shows_readable_message(monkeypatch: pytest.MonkeyPatch) -> None:
