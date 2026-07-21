@@ -10,11 +10,11 @@ def build_chat_model(settings: AgentSettings) -> ChatOllama:
     return ChatOllama(
         base_url=settings.ollama_base_url,
         model=settings.generation_model,
-        # qwen3: with reasoning disabled the model narrates its chain of thought
-        # inside the answer itself (verified live). With reasoning=True Ollama
-        # routes thinking to additional_kwargs.reasoning_content, which we never
-        # emit, so the visible stream stays clean.
-        reasoning=True,
+        # The default model (qwen3:4b-instruct) is a dedicated non-thinking
+        # variant: it never emits a chain-of-thought, so responses stay fast on
+        # a CPU backend. reasoning=False keeps `think` off for any hybrid model.
+        reasoning=False,
+        num_predict=settings.generation_num_predict,
         temperature=0.1,
     )
 

@@ -13,6 +13,8 @@ class AgentSettings(BaseSettings):
     agent_host: str = "0.0.0.0"
     agent_port: int = 8000
     ollama_base_url: str = "http://localhost:11434"
-    generation_model: str = "qwen3:4b"
+    generation_model: str = "qwen3:4b-instruct"
+    # Cap generated tokens so a runaway answer can't stall the CPU backend.
+    generation_num_predict: int = 512
     log_level: str = "info"
     log_format: Literal["json", "console"] = "json"
