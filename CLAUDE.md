@@ -76,14 +76,14 @@ The assistant is intended for developers building Matrix clients, bots, applicat
 │       └── tests/
 │
 ├── evals/
-│   └── questions.jsonl
+│   └── questions.yaml          # golden set: router + retrieval ground truth
 │
 ├── scripts/
 │   ├── setup-models.sh
 │   └── load_test.py
 │
 └── artifacts/
-    ├── evaluation/
+    ├── evaluation/             # `python -m evals` writes router/retrieval results here
     └── performance/
 ```
 
@@ -136,6 +136,17 @@ Quality gate — run before treating any change as complete:
 
 ```bash
 uv run ruff check . --fix && uv run ruff format . && uv run pyright && uv run pytest
+```
+
+Evaluation — score the router node and retrieval subgraph against the golden set
+(`evals/questions.yaml`). Needs Ollama running + the built index; writes JSON to
+`artifacts/evaluation/` and renders `docs/evaluation.md`:
+
+```bash
+uv run python -m evals retrieval   # retrieval metrics (embedding-bound; top_k/threshold sweep)
+uv run python -m evals router      # router intent/hint accuracy across generation models
+uv run python -m evals report      # render docs/evaluation.md from the JSON artifacts
+uv run python -m evals all         # all of the above
 ```
 
 ## Architecture (non-obvious rules)

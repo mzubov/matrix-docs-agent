@@ -115,3 +115,20 @@ docker compose exec ollama ollama ls
 > `docker compose down` keeps the models; `docker compose down -v` **deletes** the `ollama-data` volume and forces a re-download.
 
 > The ingestion, parsing, and notebook dependencies live in the root `ingest`/`notebooks` dependency groups and are deliberately **kept out of the agent and UI service images** — those containers only ever receive their own package's dependencies.
+
+## Evaluation
+
+Two agent components are scored against a golden set (`evals/questions.yaml`, 20 cases) by
+the deterministic offline harness in `evals/` (`uv run python -m evals {retrieval,router,report}`).
+Full results, methodology, and per-model tables are in **[docs/evaluation.md](docs/evaluation.md)**.
+
+- **Router node** (intent + hint classification, swept across 10 generation models): the
+  strongest routers — `qwen3:4b-instruct` and `granite3.3:2b` — reach **100% intent accuracy**,
+  while the speed-chosen default `granite3.1-moe:1b` scores only 65%; every model returned valid
+  structured output. This flags a **quality-vs-latency trade-off** the speed-only benchmark could
+  not surface.
+- **Retrieval subgraph** (embedding-bound; `top_k`/threshold sweep over the 11 retrieval cases):
+  **hit@k = 100%** and recall ≈ 0.92 at the calibrated 0.3 threshold, with all 11 cases graded
+  `strong`. Recall is flat from k=3 to k=10 (the gold section is in the top few hits), the router's
+  soft hints add ~9 points of recall, and raising the threshold to 0.4–0.5 sharply drops real
+  evidence — confirming the 0.3 calibration.

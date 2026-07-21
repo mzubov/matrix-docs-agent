@@ -9,7 +9,7 @@ package = false
 # Local development provisions the whole toolchain: the workspace members plus
 # the ingestion pipeline and notebook tooling. These extra groups are dev-only
 # and never enter the service images (the Dockerfiles sync per-package + --no-dev).
-default-groups = ["dev", "ingest", "notebooks"]
+default-groups = ["dev", "ingest", "evals", "notebooks"]
 
 [tool.uv.workspace]
 members = [
@@ -51,6 +51,14 @@ ingest = [
     "langchain-text-splitters",
     "langchain-chroma",
     "langchain-ollama",
+]
+# Offline evaluation harness (`evals/` package). Scores the router node and the
+# retrieval subgraph against the `evals/questions.yaml` golden set. Consumes the
+# agent's public seams (config, llm, routing, rag) — never shipped in any container.
+evals = [
+    "pyyaml",
+    "typer",
+    "matrix-docs-agent",
 ]
 # Exploration & evaluation notebooks (Jupytext paired `.py:percent` sources under
 # `notebooks/`). Never shipped in any container.
@@ -94,6 +102,8 @@ include = [
     "scripts",
     "ingestion",
     "tests/ingestion",
+    "evals",
+    "tests/evals",
 ]
 
 [tool.pytest.ini_options]
@@ -107,4 +117,5 @@ testpaths = [
     "services/streamlit/tests",
     "packages/agent_api/tests",
     "tests/ingestion",
+    "tests/evals",
 ]
