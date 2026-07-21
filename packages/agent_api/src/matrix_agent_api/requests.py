@@ -1,24 +1,17 @@
 """Request models sent from a channel/UI to the agent service."""
 
-from typing import Literal
-
 from pydantic import BaseModel, Field
-
-Role = Literal["user", "assistant"]
-
-
-class ChatMessage(BaseModel):
-    """A single turn of prior conversation, held by the client."""
-
-    role: Role
-    content: str
 
 
 class ChatRequest(BaseModel):
-    """A chat turn. History is client-held: the service keeps no sessions."""
+    """A chat turn. History is server-held, keyed by `conversation_id`.
+
+    The channel/UI sends only the new message plus the conversation it belongs
+    to; the service reloads prior turns from its checkpoint and appends this one.
+    """
 
     message: str = Field(min_length=1, max_length=8_000)
-    history: list[ChatMessage] = Field(default_factory=list)
+    conversation_id: str = Field(min_length=1)
 
 
 class ChatResponse(BaseModel):

@@ -27,6 +27,9 @@ data/index/*
 !data/processed/.gitkeep
 !data/index/.gitkeep
 
+# Agent conversation-memory checkpoint (LangGraph SQLite; includes -wal/-shm)
+data/checkpoints.sqlite*
+
 # === Jupyter ===
 .ipynb_checkpoints/
 # Jupytext-paired `.py:percent` sources are the source of truth; the `.ipynb`

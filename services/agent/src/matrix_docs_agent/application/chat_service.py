@@ -10,7 +10,8 @@ from collections.abc import AsyncIterator
 from uuid import uuid4
 
 import structlog
-from langchain_core.messages import AIMessage, AIMessageChunk, AnyMessage, HumanMessage
+from langchain_core.messages import AIMessageChunk, HumanMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.graph.state import CompiledStateGraph
 
 from matrix_agent_api import (
@@ -31,15 +32,14 @@ class UpstreamLLMError(Exception):
     """The LLM backend failed or was unreachable."""
 
 
-def _to_messages(request: ChatRequest) -> list[AnyMessage]:
-    messages: list[AnyMessage] = []
-    for turn in request.history:
-        if turn.role == "user":
-            messages.append(HumanMessage(content=turn.content))
-        else:
-            messages.append(AIMessage(content=turn.content))
-    messages.append(HumanMessage(content=request.message))
-    return messages
+def _graph_input(request: ChatRequest) -> dict[str, list[HumanMessage]]:
+    """Only the new turn — prior history is reloaded from the checkpoint."""
+    return {"messages": [HumanMessage(content=request.message)]}
+
+
+def _config(request: ChatRequest) -> RunnableConfig:
+    """Route the run to its conversation's checkpoint thread."""
+    return {"configurable": {"thread_id": request.conversation_id}}
 
 
 class ChatService:
@@ -50,7 +50,7 @@ class ChatService:
         run_id = uuid4().hex
         started = time.perf_counter()
         try:
-            state = await self._graph.ainvoke({"messages": _to_messages(request)})
+            state = await self._graph.ainvoke(_graph_input(request), config=_config(request))
         except Exception as exc:
             log.exception("run_failed", run_id=run_id)
             raise UpstreamLLMError(str(exc)) from exc
@@ -59,7 +59,7 @@ class ChatService:
             "run_completed",
             run_id=run_id,
             streaming=False,
-            history_len=len(request.history),
+            conversation_id=request.conversation_id,
             message_chars=len(request.message),
             duration_ms=round((time.perf_counter() - started) * 1000),
         )
@@ -77,7 +77,7 @@ class ChatService:
         parts: list[str] = []
         try:
             async for chunk, _metadata in self._graph.astream(
-                {"messages": _to_messages(request)}, stream_mode="messages"
+                _graph_input(request), config=_config(request), stream_mode="messages"
             ):
                 if isinstance(chunk, AIMessageChunk) and chunk.text:
                     parts.append(chunk.text)
@@ -93,7 +93,7 @@ class ChatService:
             "run_completed",
             run_id=run_id,
             streaming=True,
-            history_len=len(request.history),
+            conversation_id=request.conversation_id,
             message_chars=len(request.message),
             answer_chars=sum(len(p) for p in parts),
             duration_ms=round((time.perf_counter() - started) * 1000),

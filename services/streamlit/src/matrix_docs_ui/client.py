@@ -8,21 +8,20 @@ and the "AsyncClient bound to a dead loop" hazard cannot occur.
 """
 
 import asyncio
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterator
 
 import httpx
 
-from matrix_agent_api import AgentClient, AgentEvent, ChatMessage, ChatRequest
+from matrix_agent_api import AgentClient, AgentEvent, ChatRequest
 
 
-def to_history(messages: Iterable[Mapping[str, str]]) -> list[ChatMessage]:
-    """Convert UI message dicts (``{"role", "content"}``) into API messages."""
-    return [ChatMessage(role=m["role"], content=m["content"]) for m in messages]  # type: ignore[arg-type]
+def build_request(message: str, conversation_id: str) -> ChatRequest:
+    """Wrap the current turn into a `ChatRequest`.
 
-
-def build_request(message: str, history: list[ChatMessage]) -> ChatRequest:
-    """Wrap the current turn plus prior history into a `ChatRequest`."""
-    return ChatRequest(message=message, history=history)
+    History is server-held: only the new message and the conversation it
+    belongs to are sent; the agent reloads prior turns from its checkpoint.
+    """
+    return ChatRequest(message=message, conversation_id=conversation_id)
 
 
 def stream_events(

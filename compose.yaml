@@ -24,8 +24,13 @@ services:
     environment:
       # Inside the compose network Ollama is reachable by service name.
       OLLAMA_BASE_URL: http://ollama:11434
+      # Persist per-conversation memory (LangGraph SQLite checkpointer) on a
+      # named volume so it survives container restarts.
+      CHECKPOINT_DB_PATH: /app/data/checkpoints.sqlite
     ports:
       - "${AGENT_PORT:-8000}:8000"
+    volumes:
+      - agent-data:/app/data
     depends_on:
       - ollama
 
@@ -44,3 +49,4 @@ services:
 
 volumes:
   ollama-data:
+  agent-data:

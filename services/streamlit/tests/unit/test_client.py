@@ -3,7 +3,7 @@
 import httpx
 import pytest
 
-from matrix_agent_api import AgentAPIError, ChatMessage, ChatRequest
+from matrix_agent_api import AgentAPIError, ChatRequest
 from matrix_docs_ui import client
 
 SSE_STREAM = (
@@ -24,21 +24,10 @@ SSE_STREAM = (
 )
 
 
-def test_to_history() -> None:
-    history = client.to_history(
-        [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "hello"}]
-    )
-    assert history == [
-        ChatMessage(role="user", content="hi"),
-        ChatMessage(role="assistant", content="hello"),
-    ]
-
-
 def test_build_request() -> None:
-    history = [ChatMessage(role="user", content="prev")]
-    request = client.build_request("now", history)
+    request = client.build_request("now", "conv-1")
     assert request.message == "now"
-    assert request.history == history
+    assert request.conversation_id == "conv-1"
 
 
 def test_stream_events_success() -> None:
@@ -50,7 +39,7 @@ def test_stream_events_success() -> None:
 
     events = list(
         client.stream_events(
-            ChatRequest(message="hi"),
+            ChatRequest(message="hi", conversation_id="c1"),
             base_url="http://agent.test",
             transport=httpx.MockTransport(handler),
         )
@@ -67,7 +56,7 @@ def test_stream_events_http_error() -> None:
     with pytest.raises(AgentAPIError) as exc_info:
         list(
             client.stream_events(
-                ChatRequest(message="hi"),
+                ChatRequest(message="hi", conversation_id="c1"),
                 base_url="http://agent.test",
                 transport=transport,
             )

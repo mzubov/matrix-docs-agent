@@ -10,21 +10,19 @@ from matrix_agent_api.events import (
     RunStartedEvent,
     TokenEvent,
 )
-from matrix_agent_api.requests import ChatMessage, ChatRequest, ChatResponse, Role
+from matrix_agent_api.requests import ChatRequest, ChatResponse
 
 __all__ = [
     "AGENT_EVENT_ADAPTER",
     "AgentAPIError",
     "AgentClient",
     "AgentEvent",
-    "ChatMessage",
     "ChatRequest",
     "ChatResponse",
     "ErrorCode",
     "ErrorEvent",
     "ErrorInfo",
     "ErrorResponse",
-    "Role",
     "RunCompletedEvent",
     "RunStartedEvent",
     "TokenEvent",

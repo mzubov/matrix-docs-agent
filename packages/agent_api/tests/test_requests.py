@@ -3,38 +3,37 @@
 import pytest
 from pydantic import ValidationError
 
-from matrix_agent_api import ChatMessage, ChatRequest, ErrorInfo, ErrorResponse
+from matrix_agent_api import ChatRequest, ErrorInfo, ErrorResponse
 
 
 def test_minimal_request() -> None:
-    request = ChatRequest(message="hi")
-    assert request.history == []
+    request = ChatRequest(message="hi", conversation_id="c1")
+    assert request.conversation_id == "c1"
 
 
-def test_request_with_history() -> None:
-    request = ChatRequest(
-        message="and encryption?",
-        history=[
-            ChatMessage(role="user", content="what is a homeserver?"),
-            ChatMessage(role="assistant", content="A homeserver stores..."),
-        ],
-    )
-    assert [m.role for m in request.history] == ["user", "assistant"]
+def test_conversation_id_required() -> None:
+    with pytest.raises(ValidationError):
+        ChatRequest(message="hi")  # type: ignore[call-arg]
+
+
+def test_empty_conversation_id_rejected() -> None:
+    with pytest.raises(ValidationError):
+        ChatRequest(message="hi", conversation_id="")
+
+
+def test_history_field_removed() -> None:
+    # History is server-held now; the field must no longer exist.
+    assert "history" not in ChatRequest.model_fields
 
 
 def test_empty_message_rejected() -> None:
     with pytest.raises(ValidationError):
-        ChatRequest(message="")
+        ChatRequest(message="", conversation_id="c1")
 
 
 def test_oversized_message_rejected() -> None:
     with pytest.raises(ValidationError):
-        ChatRequest(message="x" * 8_001)
-
-
-def test_invalid_history_role_rejected() -> None:
-    with pytest.raises(ValidationError):
-        ChatMessage(role="system", content="nope")  # type: ignore[arg-type]
+        ChatRequest(message="x" * 8_001, conversation_id="c1")
 
 
 def test_error_response_shape() -> None:
