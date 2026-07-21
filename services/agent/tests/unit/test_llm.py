@@ -12,11 +12,16 @@ def _settings(**overrides: object) -> AgentSettings:
 
 
 def test_build_chat_model_binds_settings() -> None:
-    settings = _settings(ollama_base_url="http://ollama:11434", generation_model="qwen3:8b")
+    settings = _settings(
+        ollama_base_url="http://ollama:11434",
+        generation_model="qwen3:8b",
+        generation_num_predict=256,
+    )
     model = build_chat_model(settings)
     assert model.base_url == "http://ollama:11434"
     assert model.model == "qwen3:8b"
-    assert model.reasoning is True
+    assert model.reasoning is False
+    assert model.num_predict == 256
 
 
 async def test_check_ollama_success(monkeypatch: pytest.MonkeyPatch) -> None:

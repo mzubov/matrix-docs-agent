@@ -86,10 +86,10 @@ No paid APIs are used. An **Ollama** container serves both models over HTTP (cal
 
 | Role | Model | Approx. download |
 | --- | --- | --- |
-| Generation | `qwen3:4b` (Q4) | ~2.5 GB |
+| Generation | `qwen3:4b-instruct` (Q4) | ~2.5 GB |
 | Embeddings | `embeddinggemma` | ~622 MB |
 
-These are the exact tags the functional and performance evaluations are run against. `qwen3:4b` is a 4B non-thinking instruct model chosen to stay interactive on a CPU laptop (developed/tested on a 12th-gen Core i7 / 32 GB RAM) while leaving room for the agent's multiple LLM calls and the load test. Ollama is run with an 8K context and single-request concurrency (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=1`) to keep latency and memory in check. Under inference expect high CPU use, running fans, and a warm chassis.
+These are the exact tags the functional and performance evaluations are run against. `qwen3:4b-instruct` is a 4B **non-thinking** instruct model, chosen so answers stay interactive on a CPU laptop (developed/tested on a 12th-gen Core i7 / 32 GB RAM): the thinking-enabled `qwen3:4b` generates a large hidden chain-of-thought before the first visible token, which pushes a one-sentence answer to ~100 s on CPU, whereas the instruct variant answers the same question in ~20 s. Generated tokens are capped (`GENERATION_NUM_PREDICT=512`) and the model is kept resident between requests (`OLLAMA_KEEP_ALIVE=30m`). Ollama is run with an 8K context and single-request concurrency (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=1`) to keep latency and memory in check. Under inference expect high CPU use, running fans, and a warm chassis.
 
 **First-time setup** (needs internet; weights download into the persistent `ollama-data` volume):
 

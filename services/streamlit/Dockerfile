@@ -15,9 +15,11 @@ COPY packages/agent_api/pyproject.toml packages/agent_api/
 COPY services/agent/pyproject.toml services/agent/
 COPY services/streamlit/pyproject.toml services/streamlit/
 
-# Sync only the UI package (and its workspace deps).
+# Cache external dependencies only; workspace members are built after their
+# sources are copied (--no-install-workspace skips all workspace packages,
+# including matrix-agent-api, whose src/ is not present in this layer yet).
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-install-project --package matrix-docs-ui
+    uv sync --frozen --no-dev --no-install-workspace --package matrix-docs-ui
 
 # Copy sources and install the project itself.
 COPY packages/agent_api/ packages/agent_api/

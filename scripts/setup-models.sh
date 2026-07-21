@@ -15,7 +15,7 @@ if [ -f .env ]; then
     . ./.env
     set +a
 fi
-GENERATION_MODEL="${GENERATION_MODEL:-qwen3:4b}"
+GENERATION_MODEL="${GENERATION_MODEL:-qwen3:4b-instruct}"
 EMBEDDING_MODEL="${EMBEDDING_MODEL:-embeddinggemma}"
 
 docker compose up -d ollama

@@ -11,6 +11,8 @@ services:
       # Keep CPU latency and RAM in check: bounded context, one request at a time.
       OLLAMA_CONTEXT_LENGTH: "8192"
       OLLAMA_NUM_PARALLEL: "1"
+      # Keep the model resident between requests so it isn't cold-loaded each call.
+      OLLAMA_KEEP_ALIVE: "30m"
     volumes:
       - ollama-data:/root/.ollama
 
