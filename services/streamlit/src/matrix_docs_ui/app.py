@@ -68,6 +68,17 @@ def add_message(chat: dict[str, Any], role: str, content: str) -> None:
     chat["messages"].append({"role": role, "content": content})
 
 
+def _render_sources(container: Any, update: "event_renderer.SourcesUpdate") -> None:
+    """Show the verification badge, resolved sources, and any warnings."""
+    badge = "✓ Sources verified" if update.passed else "⚠ Some claims are unverified"
+    label = f"{badge} ({len(update.sources)})" if update.sources else badge
+    with container.expander(label, expanded=False):
+        for source in update.sources:
+            st.markdown(f"- [{source.section}]({source.source_url})")
+        for warning in update.warnings:
+            st.caption(f"⚠️ {warning}")
+
+
 def main() -> None:
     st.set_page_config(page_title="Matrix Docs Agent", page_icon="💬")
     settings = config.UISettings()
@@ -103,21 +114,31 @@ def main() -> None:
 
         request = client.build_request(prompt, conversation_id)
         with st.chat_message("assistant"):
+            steps = st.container()
             placeholder = st.empty()
+            sources_box = st.container()
             parts: list[str] = []
-            for chunk in event_renderer.render_stream(
+            for update in event_renderer.render_events(
                 client.stream_events(request, base_url=settings.agent_api_url)
             ):
-                parts.append(chunk)
-                text = "".join(parts)
-                # Persist tokens into session_state as they arrive. If the user
-                # navigates away mid-stream, Streamlit aborts this run at the next
-                # st.* call, so anything not already stored would be lost.
-                if chat["messages"][-1]["role"] == "assistant":
-                    chat["messages"][-1]["content"] = text
-                else:
-                    chat["messages"].append({"role": "assistant", "content": text})
-                placeholder.markdown(text)
+                if isinstance(update, event_renderer.AnswerChunk):
+                    parts.append(update.text)
+                    text = "".join(parts)
+                    # Persist tokens into session_state as they arrive. If the user
+                    # navigates away mid-stream, Streamlit aborts this run at the next
+                    # st.* call, so anything not already stored would be lost.
+                    if chat["messages"][-1]["role"] == "assistant":
+                        chat["messages"][-1]["content"] = text
+                    else:
+                        chat["messages"].append({"role": "assistant", "content": text})
+                    placeholder.markdown(text)
+                elif isinstance(update, event_renderer.Progress):
+                    steps.caption(f"• {update.label}")
+                elif isinstance(update, event_renderer.PlanUpdate):
+                    for objective in update.objectives:
+                        steps.caption(f"  ↳ {objective}")
+                elif isinstance(update, event_renderer.SourcesUpdate):
+                    _render_sources(sources_box, update)
 
         if chat["messages"][-1]["role"] == "assistant":
             log.info(

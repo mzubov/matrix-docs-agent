@@ -27,10 +27,15 @@ services:
       # Persist per-conversation memory (LangGraph SQLite checkpointer) on a
       # named volume so it survives container restarts.
       CHECKPOINT_DB_PATH: /app/data/checkpoints.sqlite
+      # Query-side RAG reads the prebuilt Chroma index bind-mounted below
+      # (built on the host by `python -m ingestion build` / download-index.sh).
+      CHROMA_PERSIST_DIR: /app/index
     ports:
       - "${AGENT_PORT:-8000}:8000"
     volumes:
       - agent-data:/app/data
+      # The built index lives on the host; mount it so the agent can retrieve.
+      - ./data/index:/app/index
     depends_on:
       - ollama
 

@@ -6,16 +6,32 @@ from pydantic import ValidationError
 from matrix_agent_api import (
     AGENT_EVENT_ADAPTER,
     AgentEvent,
+    CitationStatusEvent,
     ErrorEvent,
     ErrorInfo,
+    PlanEvent,
+    PlanTask,
+    RetrievalEvent,
     RunCompletedEvent,
     RunStartedEvent,
+    SourceRef,
+    StageEvent,
     TokenEvent,
 )
 
 EVENTS: list[AgentEvent] = [
     RunStartedEvent(run_id="r1"),
+    StageEvent(run_id="r1", node="route_request", status="started"),
+    PlanEvent(run_id="r1", tasks=[PlanTask(id="t1", objective="find the homeserver definition")]),
+    RetrievalEvent(run_id="r1", task_id="t1", chunk_count=3, status="strong"),
     TokenEvent(run_id="r1", text="Hello "),
+    CitationStatusEvent(
+        run_id="r1",
+        passed=True,
+        sources=[
+            SourceRef(title="Homeserver", section="CS API > Homeserver", source_url="https://s")
+        ],
+    ),
     RunCompletedEvent(run_id="r1", answer="Hello world"),
     ErrorEvent(run_id="r1", error=ErrorInfo(code="upstream_error", message="llm down")),
     ErrorEvent(run_id=None, error=ErrorInfo(code="internal_error", message="boom")),

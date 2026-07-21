@@ -10,9 +10,8 @@ def build_chat_model(settings: AgentSettings) -> ChatOllama:
     return ChatOllama(
         base_url=settings.ollama_base_url,
         model=settings.generation_model,
-        # The default model (qwen3:4b-instruct) is a dedicated non-thinking
-        # variant: it never emits a chain-of-thought, so responses stay fast on
-        # a CPU backend. reasoning=False keeps `think` off for any hybrid model.
+        # Default is granite3.1-moe:1b, the fastest on CPU (see docs/model-benchmark.md).
+        # reasoning=False keeps `think` off for any hybrid model (e.g. qwen3 variants).
         reasoning=False,
         num_predict=settings.generation_num_predict,
         temperature=0.1,

@@ -17,12 +17,72 @@ class RunStartedEvent(BaseModel):
     run_id: str
 
 
+class StageEvent(BaseModel):
+    """A workflow node entering or leaving execution.
+
+    Lets the UI show the agent's progress (routing, planning, retrieval,
+    synthesis, verification) as distinct steps rather than an opaque wait.
+    """
+
+    type: Literal["stage"] = "stage"
+    run_id: str
+    node: str
+    status: Literal["started", "completed"]
+
+
+class PlanTask(BaseModel):
+    """One decomposed retrieval subtask."""
+
+    id: str
+    objective: str
+
+
+class PlanEvent(BaseModel):
+    """The subtask decomposition produced for the current turn."""
+
+    type: Literal["plan"] = "plan"
+    run_id: str
+    tasks: list[PlanTask]
+
+
+class RetrievalEvent(BaseModel):
+    """The outcome of retrieving evidence for a single subtask."""
+
+    type: Literal["retrieval"] = "retrieval"
+    run_id: str
+    task_id: str
+    chunk_count: int
+    status: Literal["strong", "weak", "missing"]
+
+
 class TokenEvent(BaseModel):
     """An incremental text delta of the assistant answer."""
 
     type: Literal["token"] = "token"
     run_id: str
     text: str
+
+
+class SourceRef(BaseModel):
+    """A deduplicated specification source backing the answer."""
+
+    title: str
+    section: str
+    source_url: str
+
+
+class CitationStatusEvent(BaseModel):
+    """Terminal-ish verification summary for the streamed answer.
+
+    Emitted after synthesis so the UI can show whether every factual claim was
+    linked to retrieved evidence, plus the resolved source list.
+    """
+
+    type: Literal["citation_status"] = "citation_status"
+    run_id: str
+    passed: bool
+    sources: list[SourceRef] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
 
 class RunCompletedEvent(BaseModel):
@@ -42,7 +102,14 @@ class ErrorEvent(BaseModel):
 
 
 AgentEvent = Annotated[
-    RunStartedEvent | TokenEvent | RunCompletedEvent | ErrorEvent,
+    RunStartedEvent
+    | StageEvent
+    | PlanEvent
+    | RetrievalEvent
+    | TokenEvent
+    | CitationStatusEvent
+    | RunCompletedEvent
+    | ErrorEvent,
     Field(discriminator="type"),
 ]
 
