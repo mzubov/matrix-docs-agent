@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 ## About project
 
 Agentic RAG assistant for Matrix protocol documentation is a chatbot that helps developers understand and use the Matrix protocol.
@@ -18,82 +20,33 @@ The assistant is intended for developers building Matrix clients, bots, applicat
 
 ## Layout
 
-`uv` workspace `matrix-docs-agent-workspace` layout with 3 `services` and `src/` layout inside: 
-- `matrix-docs-agent` - the agent service itself
-- `matrix-docs-ui` - simple UI prototype with Streamlit
-- `matrix-agent-api` - common shared models between UI and agent service
+`uv` workspace with three `src/`-layout members (each has its own `pyproject.toml`,
+tests beside the code, and — for the two services — a `Dockerfile`):
 
-```
-.
-├── pyproject.toml
-├── uv.lock
-├── .python-version
-├── compose.yaml
-├── README.md
-│
-├── services/
-│   ├── agent/
-│   │   ├── pyproject.toml
-│   │   ├── Dockerfile
-│   │   ├── src/
-│   │   │   └── matrix_docs_agent/
-│   │   │       ├── __init__.py
-│   │   │       ├── main.py
-│   │   │       ├── config.py
-│   │   │       ├── api/
-│   │   │       ├── application/
-│   │   │       ├── agent/
-│   │   │       ├── rag/
-│   │   │       └── infrastructure/
-│   │   └── tests/
-│   │       ├── unit/
-│   │       └── integration/
-│   │
-│   └── streamlit/
-│       ├── pyproject.toml
-│       ├── Dockerfile
-│       ├── src/
-│       │   └── matrix_docs_ui/
-│       │       ├── __init__.py
-│       │       ├── app.py
-│       │       ├── client.py
-│       │       ├── event_renderer.py
-│       │       └── config.py
-│       └── tests/
-│           ├── unit/
-│           └── integration/
-│
-├── packages/
-│   └── agent_api/
-│       ├── pyproject.toml
-│       ├── src/
-│       │   └── matrix_agent_api/
-│       │       ├── __init__.py
-│       │       ├── requests.py
-│       │       ├── events.py
-│       │       ├── errors.py
-│       │       └── client.py
-│       └── tests/
-│
-├── data/
-│   ├── sources.yaml            # ingestion manifest (build-side input)
-│   └── questions.yaml          # golden set: router + retrieval ground truth (eval input)
-│
-├── evals/                      # offline evaluation harness (Python; `python -m evals`)
-│
-├── scripts/
-│   ├── setup-models.sh
-│   └── load_test.py
-│
-└── artifacts/
-    ├── evaluation/             # `python -m evals` writes router/retrieval results here
-    └── performance/
-```
+- **`services/agent/`** → `matrix_docs_agent` — the FastAPI + LangGraph agent service.
+  Internal packages: `api/` (routes, SSE), `application/` (chat service), `agent/`
+  (parent graph), `rag/` (retrieval subgraph), `infrastructure/` (LLM, logging),
+  plus `main.py` (app factory) and `config.py` (`AgentSettings`).
+- **`services/streamlit/`** → `matrix_docs_ui` — the Streamlit UI prototype (first UI;
+  agent is channel-agnostic).
+- **`packages/agent_api/`** → `matrix_agent_api` — shared wire contract (requests,
+  events, errors, client) imported by both sides.
+
+Top-level packages (not workspace members; provisioned via dependency groups, kept out
+of the service images) and their tests live at the repo root:
+
+- **`ingestion/`** — build-time RAG corpus pipeline (`python -m ingestion`); tests in `tests/ingestion/`.
+- **`evals/`** — offline evaluation harness (`python -m evals`); tests in `tests/evals/`.
+
+Supporting dirs: `data/` (`sources.yaml` ingestion manifest, `questions.yaml` golden
+set, `index/` = built Chroma index bind-mounted into the agent container), `notebooks/`
+(Jupytext `.py:percent` sources), `docs/` (`evaluation.md`, `model-benchmark.md`,
+rendered from artifacts), `scripts/`, `artifacts/`, `compose.yaml`.
 
 ## Commands
 
-Environment (installs all workspace members + the `ingest` and `notebooks` groups
-via `default-groups`):
+Environment (installs all workspace members + the `dev`, `ingest`, `evals`, and
+`notebooks` groups via `default-groups`):
 
 ```bash
 uv sync
@@ -141,6 +94,13 @@ Quality gate — run before treating any change as complete:
 uv run ruff check . --fix && uv run ruff format . && uv run pyright && uv run pytest
 ```
 
+Single test — import mode is `importlib`, so file paths and nodeids work directly:
+
+```bash
+uv run pytest services/agent/tests/unit/test_graph.py::test_name   # one test
+uv run pytest services/agent/tests/unit/test_graph.py -k pattern    # by pattern
+```
+
 Evaluation — score the router node and retrieval subgraph against the golden set
 (`data/questions.yaml`). Needs Ollama running + the built index; writes JSON to
 `artifacts/evaluation/` and renders `docs/evaluation.md`:
@@ -157,6 +117,15 @@ uv run python -m evals all         # all of the above
 - The agent must be channel-agnostic, Streamlit UI prototype is the first UI, later Matrix will be added.
 - Never log or commit secrets, tokens, or full private user messages. Structured log fields over interpolated strings, e.g. `log.info("message_processed", user_id=user_id, tool_calls=count)`.
 
+### Agent graph (spread across multiple files — read together)
+
+- **Parent graph** (`agent/graph.py`, `build_graph(model, rag_subgraph, checkpointer, *, relevance_threshold=0.3)`): 7 nodes — `route_request` (LLM → `RouteDecision`; also resets per-turn scratch at turn start), `clarify`, `decompose_request` (LLM → `TaskPlan`), `rag_worker` (fanned out per task via `Send`; invokes the injected RAG subgraph and filters candidates by `relevance_threshold`), `assess_evidence`, `synthesize_answer` (the **only** node that streams answer tokens), `verify_citations`. Conditional edges: `route_next` from `route_request` (→ `clarify` / skip retrieval straight to `synthesize_answer` for `conversation`/`out_of_scope` / else `decompose_request`) and `dispatch_tasks` from `decompose_request` (parallel `Send("rag_worker", …)` fan-out).
+- **The RAG subgraph is injected, not a parent node** (`rag/subgraph.py`, `build_rag_subgraph`): `retrieve → grade`, with a conditional `should_retry` that does one bounded corrective pass — on retry it broadens (drops metadata filters, doubles `top_k`). It is built in the `main.py` lifespan and passed into `build_graph`, deliberately kept outside the parent node budget.
+- **Per-turn scratch reducer** (`reset_add` in `graph.py`): `None` clears a channel, a list appends. `route_request` sends `None` to drop the previous turn's `evidence`/`retrieval_assessments`; parallel `rag_worker`s fan-in and accumulate. Conversation history persists via the SQLite checkpointer keyed by `thread_id = conversation_id` (`application/chat_service.py`), so per-turn evidence must **not** accumulate across turns — hence the reset.
+- **Streaming seams** (`application/chat_service.py`): `graph.astream(stream_mode=["updates","messages","custom"])`. Only `AIMessageChunk`s tagged `langgraph_node="synthesize_answer"` become `TokenEvent`s; `custom` payloads map to Stage/Plan/Retrieval/CitationStatus events; `updates` captures the final answer. Errors after headers are sent become an in-band `ErrorEvent` — never a raised exception mid-stream.
+- **Test injection seams** (`main.py` `create_app(settings, chat_model, checkpointer, retriever)`): the app factory accepts fakes. `Retriever` is a Protocol and grading is deterministic (no runtime LLM-as-judge). Unit tests use `StructuredFakeChatModel`/`FakeRetriever` from `services/agent/tests/conftest.py`; integration tests drive the real ASGI app over a dead Ollama port.
+- **Query-side models are re-declared** in `rag/models.py` with **no import of `ingestion`** — the `Corpus`/`ApiFamily`/`SectionKind` literals there must stay in sync with `ingestion/models.py`, which is the source of truth.
+
 ## Testing
 
 - **Tests are mandatory for every change.** All new or changed code ships with tests in the same PR — a patch without tests is not done. Test-first is the default working style: write the test before or alongside the code when the contract is clear; relax the ordering (never the requirement) only for trivial wiring or exploratory spikes.
@@ -164,7 +133,7 @@ uv run python -m evals all         # all of the above
 - pytest only. Fast deterministic tests in `tests/unit/`, boundary tests in `tests/integration/`.
 - Mock external APIs and LLM calls by default; real calls only in explicit integration/eval tests.
 - Evals start as deterministic pytest regression checks (tool-call correctness, intent, schema validity, refusal behavior). No LLM-as-judge initially.
-- pytest runs with `asyncio_mode=auto` (no `@pytest.mark.asyncio` needed) and `--strict-markers --strict-config` + coverage (`--cov=matrix-docs-agent`) via `addopts` in `pyproject.toml` — unknown markers and config keys fail the run.
+- pytest runs with `asyncio_mode=auto` (no `@pytest.mark.asyncio` needed) and `--strict-markers --strict-config --import-mode=importlib` via `addopts` in the root `pyproject.toml` — unknown markers and config keys fail the run. `pytest-cov` is installed but `--cov` is not yet wired into `addopts`; measure coverage explicitly (e.g. `uv run pytest --cov`) until the `--cov-fail-under=90` gate above is switched on.
 
 ## Git workflow
 
