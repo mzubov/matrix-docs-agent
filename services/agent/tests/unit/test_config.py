@@ -33,7 +33,7 @@ def test_defaults() -> None:
     settings = _settings()
     assert settings.agent_port == 8000
     assert settings.ollama_base_url == "http://localhost:11434"
-    assert settings.generation_model == "granite3.1-moe:1b"
+    assert settings.generation_model == "granite3.3:2b"
     assert settings.generation_num_predict == 512
     assert settings.log_format == "json"
     # Query-side RAG defaults, sharing the ingestion env-var names.

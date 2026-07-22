@@ -86,10 +86,10 @@ No paid APIs are used. An **Ollama** container serves both models over HTTP (cal
 
 | Role | Model | Approx. download |
 | --- | --- | --- |
-| Generation | `granite3.1-moe:1b` | ~1.4 GB |
+| Generation | `granite3.3:2b` | ~1.5 GB |
 | Embeddings | `embeddinggemma` | ~622 MB |
 
-`granite3.1-moe:1b` is the fastest model on CPU by a wide margin (MoE, ~400M active params); see [docs/model-benchmark.md](docs/model-benchmark.md) for the comparison. Chosen for a fast dev/test loop; answer quality is not yet evaluated. Generated tokens are capped (`GENERATION_NUM_PREDICT=512`) and the model is kept resident (`OLLAMA_KEEP_ALIVE=30m`); Ollama runs with an 8K context and single-request concurrency (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=1`).
+The generation model drives both the router node and answer synthesis. `granite3.3:2b` is the default because it was the best **router quality/latency trade-off** in the evaluation (100% intent accuracy, warm p50 5.5s) — see [docs/evaluation.md](docs/evaluation.md). The earlier default `granite3.1-moe:1b` was chosen on raw synthesis speed alone ([docs/model-benchmark.md](docs/model-benchmark.md)) but routes poorly (65% intent); it remains the fastest **synthesizer** on CPU (MoE, ~400M active params), and `granite3.3:2b`'s synthesis TTFT was not benchmarked, so switch back via `GENERATION_MODEL` if answer latency matters more than routing quality. Generated tokens are capped (`GENERATION_NUM_PREDICT=512`) and the model is kept resident (`OLLAMA_KEEP_ALIVE=30m`); Ollama runs with an 8K context and single-request concurrency (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=1`).
 
 **First-time setup** (needs internet; weights download into the persistent `ollama-data` volume):
 
@@ -126,10 +126,11 @@ Full results, methodology, and per-model tables are in **[docs/evaluation.md](do
   latency measured with a discarded warm-up + repeated runs, cold-start reported separately):
   highest measured quality is `qwen3:4b-instruct` (**100% intent**, 45% exact, warm p50 8.2s);
   the best quality/latency trade-off is `granite3.3:2b` (also **100% intent**, warm p50 5.5s),
-  while the speed-chosen default `granite3.1-moe:1b` scores only **65% intent** despite the
-  fastest p50 (0.9s). Every model returned valid structured output. This surfaces a
-  **quality-vs-latency trade-off** the speed-only benchmark could not, and shows cold-start
-  (12–76s) dominates first-call latency on CPU.
+  while the previous speed-chosen default `granite3.1-moe:1b` scores only **65% intent** despite
+  the fastest p50 (0.9s). Every model returned valid structured output. This surfaced the
+  **quality-vs-latency trade-off** the speed-only benchmark could not — and motivated switching
+  the default to `granite3.3:2b` — while showing cold-start (12–76s) dominates first-call latency
+  on CPU.
 - **Retrieval subgraph** (embedding-bound; `top_k`/threshold/hints sweep over the 11 retrieval
   cases): **hit@k = 100%** and recall ≈ 0.92 at the calibrated 0.3 threshold. Recall is flat from
   k=3 to k=10 (the gold section is in the top few hits), correct golden hints add ~9 points of

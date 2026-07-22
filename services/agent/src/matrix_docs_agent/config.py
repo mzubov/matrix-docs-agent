@@ -13,7 +13,7 @@ class AgentSettings(BaseSettings):
     agent_host: str = "0.0.0.0"
     agent_port: int = 8000
     ollama_base_url: str = "http://localhost:11434"
-    generation_model: str = "granite3.1-moe:1b"
+    generation_model: str = "granite3.3:2b"
     # Cap generated tokens so a runaway answer can't stall the CPU backend.
     generation_num_predict: int = 512
     # SQLite file backing the LangGraph checkpointer (per-conversation memory).

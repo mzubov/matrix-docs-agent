@@ -125,7 +125,7 @@ Services (Ollama + agent + UI). First-time — download the models into the volu
 ```bash
 cp .env.example .env
 docker compose up -d ollama
-./scripts/setup-models.sh   # pulls GENERATION_MODEL (granite3.1-moe:1b) + EMBEDDING_MODEL (embeddinggemma)
+./scripts/setup-models.sh   # pulls GENERATION_MODEL (granite3.3:2b) + EMBEDDING_MODEL (embeddinggemma)
 docker compose up -d
 ```
 
