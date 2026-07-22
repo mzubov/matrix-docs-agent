@@ -1,4 +1,4 @@
-"""Load and type the golden evaluation set (``evals/questions.yaml``).
+"""Load and type the golden evaluation set (``data/questions.yaml``).
 
 The YAML is the source of truth for both evaluations. Each case carries a
 ``router`` block (expected intent + hints) and a ``retrieval`` block; only cases
@@ -20,8 +20,10 @@ from pydantic import BaseModel, Field
 from matrix_docs_agent.rag.models import ApiFamily, Corpus
 from matrix_docs_agent.agent.schemas import RouteIntent
 
-#: Repo-root-relative default location of the golden set.
-DEFAULT_DATASET_PATH = Path("evals/questions.yaml")
+#: Repo-root-relative default location of the golden set. Kept under ``data/``
+#: alongside the ingestion manifest (``data/sources.yaml``) so the ``evals/`` package
+#: holds only Python, not data.
+DEFAULT_DATASET_PATH = Path("data/questions.yaml")
 
 #: Sentinel used in the YAML when the router must return *some* non-empty
 #: clarification question (the exact wording is not asserted).

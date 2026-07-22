@@ -9,7 +9,7 @@ This report evaluates the two decision-making components of the agentic RAG work
 
 All scoring is deterministic: matched against golden ground truth, with no LLM-as-judge and no cloud evaluation service (per `CLAUDE.md`).
 
-Golden set: `evals/questions.yaml` — 20 cases (11 retrieval-evaluated), spec `v1.19`.
+Golden set: `data/questions.yaml` — 20 cases (11 retrieval-evaluated), spec `v1.19`.
 
 ## Key findings
 

@@ -1,4 +1,4 @@
-"""Tests for loading and typing the golden set (`evals/questions.yaml`)."""
+"""Tests for loading and typing the golden set (`data/questions.yaml`)."""
 
 from __future__ import annotations
 

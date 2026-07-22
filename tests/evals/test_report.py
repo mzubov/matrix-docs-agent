@@ -20,7 +20,7 @@ from evals.retrieval_eval import RetrievalCaseResult, RetrievalConfigResult, Sub
 from evals.router_eval import RouterModelResult
 
 _DATASET = DatasetInfo(
-    path="evals/questions.yaml", total_cases=20, retrieval_cases=11, spec_version="v1.19"
+    path="data/questions.yaml", total_cases=20, retrieval_cases=11, spec_version="v1.19"
 )
 
 _ROUTER = RouterArtifact(

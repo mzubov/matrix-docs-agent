@@ -1,7 +1,7 @@
 """Offline evaluation harness for the Matrix docs agent.
 
 Scores the two decision-making components the golden set at
-``evals/questions.yaml`` targets, against deterministic ground truth:
+``data/questions.yaml`` targets, against deterministic ground truth:
 
 - the **router node** (``matrix_docs_agent.agent.routing.classify_route``) — intent
   classification and soft retrieval hints. It runs on the generation LLM, so the

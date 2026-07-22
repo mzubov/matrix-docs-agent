@@ -118,7 +118,7 @@ docker compose exec ollama ollama ls
 
 ## Evaluation
 
-Two agent components are scored against a golden set (`evals/questions.yaml`, 20 cases) by
+Two agent components are scored against a golden set (`data/questions.yaml`, 20 cases) by
 the deterministic offline harness in `evals/` (`uv run python -m evals {retrieval,router,report}`).
 Full results, methodology, and per-model tables are in **[docs/evaluation.md](docs/evaluation.md)**.
 

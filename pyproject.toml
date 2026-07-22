@@ -53,7 +53,7 @@ ingest = [
     "langchain-ollama",
 ]
 # Offline evaluation harness (`evals/` package). Scores the router node and the
-# retrieval subgraph against the `evals/questions.yaml` golden set. Consumes the
+# retrieval subgraph against the `data/questions.yaml` golden set. Consumes the
 # agent's public seams (config, llm, routing, rag) — never shipped in any container.
 evals = [
     "pyyaml",
