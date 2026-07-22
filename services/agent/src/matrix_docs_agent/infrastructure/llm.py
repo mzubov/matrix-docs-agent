@@ -15,6 +15,9 @@ def build_chat_model(settings: AgentSettings) -> ChatOllama:
         # reasoning=False keeps `think` off for any hybrid model (e.g. qwen3 variants).
         reasoning=False,
         num_predict=settings.generation_num_predict,
+        # Empty by default; pins Ollama's CPU thread count on hybrid P/E-core
+        # machines that otherwise only schedule onto the performance cores.
+        num_thread=settings.generation_num_thread,
         temperature=0.1,
     )
 

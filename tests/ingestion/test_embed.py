@@ -31,3 +31,21 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     emb = build_embeddings()
     assert emb.base_url == DEFAULT_BASE_URL
     assert emb.model == DEFAULT_EMBEDDING_MODEL
+
+
+def test_num_thread_explicit_arg_wins(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("EMBEDDING_NUM_THREAD", "4")
+    emb = build_embeddings(num_thread=10)
+    assert emb.num_thread == 10
+
+
+def test_num_thread_env_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("EMBEDDING_NUM_THREAD", "10")
+    emb = build_embeddings()
+    assert emb.num_thread == 10
+
+
+def test_num_thread_defaults_to_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("EMBEDDING_NUM_THREAD", raising=False)
+    emb = build_embeddings()
+    assert emb.num_thread is None
