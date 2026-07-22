@@ -3,9 +3,11 @@
 from pathlib import Path
 from typing import Any
 
+import pytest
 from langchain_core.documents import Document
 
 from matrix_docs_agent.config import AgentSettings
+from matrix_docs_agent.rag import retriever as retriever_module
 from matrix_docs_agent.rag.grading import grade
 from matrix_docs_agent.rag.models import EvidenceChunk, RagQuery, SectionKind
 from matrix_docs_agent.rag.retriever import ChromaRetriever, _to_evidence, build_filter
@@ -199,3 +201,26 @@ def test_chroma_retriever_from_settings_builds(tmp_path: Path) -> None:
     )
     retriever = ChromaRetriever.from_settings(settings)
     assert isinstance(retriever, ChromaRetriever)
+
+
+def test_chroma_retriever_from_settings_forwards_num_thread(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # Spy on the embeddings/store constructors so no real client or store is built.
+    captured: dict[str, Any] = {}
+
+    def fake_embeddings(**kwargs: Any) -> object:
+        captured.update(kwargs)
+        return object()
+
+    monkeypatch.setattr(retriever_module, "OllamaEmbeddings", fake_embeddings)
+    monkeypatch.setattr(retriever_module, "Chroma", lambda **kwargs: object())
+
+    settings = AgentSettings(
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+        chroma_persist_dir=str(tmp_path),
+        embedding_num_thread=10,
+    )
+    ChromaRetriever.from_settings(settings)
+
+    assert captured["num_thread"] == 10

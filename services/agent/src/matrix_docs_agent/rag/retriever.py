@@ -61,7 +61,9 @@ class ChromaRetriever:
     @classmethod
     def from_settings(cls, settings: AgentSettings) -> ChromaRetriever:
         embeddings = OllamaEmbeddings(
-            base_url=settings.ollama_base_url, model=settings.embedding_model
+            base_url=settings.ollama_base_url,
+            model=settings.embedding_model,
+            num_thread=settings.embedding_num_thread,
         )
         store = Chroma(
             collection_name=settings.chroma_collection,

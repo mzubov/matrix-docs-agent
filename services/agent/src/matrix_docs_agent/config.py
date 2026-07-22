@@ -16,6 +16,10 @@ class AgentSettings(BaseSettings):
     generation_model: str = "granite3.3:2b"
     # Cap generated tokens so a runaway answer can't stall the CPU backend.
     generation_num_predict: int = 512
+    # Ollama thread count for generation. Empty = Ollama's default (auto-detected
+    # cores). Set to the physical core count on hybrid P/E-core CPUs where Ollama
+    # otherwise only uses the performance cores.
+    generation_num_thread: int | None = None
     # SQLite file backing the LangGraph checkpointer (per-conversation memory).
     checkpoint_db_path: str = "data/checkpoints.sqlite"
     log_level: str = "info"
@@ -23,6 +27,9 @@ class AgentSettings(BaseSettings):
 
     # --- Retrieval / RAG subsystem (query-side; the index is built by `ingestion`) ---
     embedding_model: str = "embeddinggemma"
+    # Ollama thread count for embeddings; same rationale as generation_num_thread.
+    # Empty = Ollama's default (auto-detected cores).
+    embedding_num_thread: int | None = None
     chroma_persist_dir: str = "data/index"
     chroma_collection: str = "matrix-spec"
     # Candidates fetched per retrieval attempt.

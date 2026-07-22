@@ -16,12 +16,20 @@ def test_build_chat_model_binds_settings() -> None:
         ollama_base_url="http://ollama:11434",
         generation_model="qwen3:8b",
         generation_num_predict=256,
+        generation_num_thread=10,
     )
     model = build_chat_model(settings)
     assert model.base_url == "http://ollama:11434"
     assert model.model == "qwen3:8b"
     assert model.reasoning is False
     assert model.num_predict == 256
+    assert model.num_thread == 10
+
+
+def test_build_chat_model_num_thread_defaults_to_none() -> None:
+    # Empty by default: no thread pin, Ollama auto-detects cores.
+    model = build_chat_model(_settings())
+    assert model.num_thread is None
 
 
 async def test_check_ollama_success(monkeypatch: pytest.MonkeyPatch) -> None:
