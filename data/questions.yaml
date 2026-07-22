@@ -1,0 +1,304 @@
+version: 1
+spec_version: "v1.19"
+
+cases:
+  # ---------------------------------------------------------------------------
+  # Matrix questions: router + retrieval evaluation
+  # ---------------------------------------------------------------------------
+
+  - id: matrix-001
+    question: "What is the difference between a Matrix room ID and a room alias?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: null
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/"
+          section_contains: "Room Aliases"
+          required_facts:
+            - "A room alias points to a room ID."
+            - "The alias-to-room-ID mapping can change."
+
+  - id: matrix-002
+    question: "How does the since token make /sync incremental?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: client-server
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/client-server-api/"
+          section_contains: "GET /_matrix/client/v3/sync"
+          required_facts:
+            - "The client supplies a previous sync token using since."
+            - "The response contains changes since that token."
+
+  - id: matrix-003
+    question: "Why do Matrix client PUT endpoints contain a transaction ID?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: client-server
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/client-server-api/"
+          section_contains: "Transaction identifiers"
+          required_facts:
+            - "Transaction IDs distinguish new requests from retransmissions."
+            - "They allow the operation to be idempotent."
+
+  - id: matrix-004
+    question: "What is the difference between PDUs and EDUs in a federation transaction?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: server-server
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/server-server-api/"
+          section_contains: "Transactions"
+          required_facts:
+            - "PDUs represent persistent room updates."
+            - "EDUs represent ephemeral, non-persistent data."
+
+  - id: matrix-005
+    question: "How does the federation state_ids endpoint differ from the state endpoint?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: server-server
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/server-server-api/"
+          section_contains: "GET /_matrix/federation/v1/state_ids/{roomId}"
+          required_facts:
+            - "state_ids returns event IDs rather than complete events."
+            - "It represents room state at a specified event."
+
+  - id: matrix-006
+    question: "Can an application service block or modify events, and how does the homeserver decide which events it receives?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: application-service
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/application-service-api/"
+          section_contains: "Application Services"
+          required_facts:
+            - "Application services cannot prevent or modify events."
+        - path: "/application-service-api/"
+          section_contains: "Registration"
+          required_facts:
+            - "Interest is determined using registered user, alias, and room namespaces."
+
+  - id: matrix-007
+    question: "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: identity-service
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/identity-service-api/"
+          section_contains: "lookup"
+          required_facts:
+            - "The client first obtains supported hashing details."
+            - "The lookup request uses a hashed identifier and pepper."
+
+  - id: matrix-008
+    question: "What does the push notify endpoint send, and how does it report invalid push keys?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: push-gateway
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/push-gateway-api/"
+          section_contains: "POST /_matrix/push/v1/notify"
+          required_facts:
+            - "The request contains notification or unread-count information."
+            - "The response lists rejected push keys."
+
+  - id: matrix-009
+    question: "Which Matrix room version introduced knocking?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: room_versions
+      api_family_hint: null
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/rooms/"
+          section_contains: "Version 7"
+          required_facts:
+            - "Room version 7 introduced knocking."
+
+  - id: matrix-010
+    question: "What changed in room version 12 regarding room IDs and room creators?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: room_versions
+      api_family_hint: null
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/rooms/v12/"
+          section_contains: "Client considerations"
+          required_facts:
+            - "Room IDs are hashes of the create event and have no domain component."
+            - "Room creators have infinitely high power level."
+            - "additional_creators can define more room creators."
+
+  - id: matrix-011
+    question: "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?"
+    router:
+      intent: matrix_question
+      needs_clarification: false
+      corpus_hint: cryptography
+      api_family_hint: null
+    retrieval:
+      evaluate: true
+      gold_evidence:
+        - path: "/olm-megolm/olm/"
+          section_contains: "Cryptographic Ratchet"
+          required_facts:
+            - "Olm implements a double cryptographic ratchet."
+        - path: "/olm-megolm/megolm/"
+          section_contains: "Background"
+          required_facts:
+            - "Megolm is designed for communication with many recipients."
+        - path: "/olm-megolm/megolm/"
+          section_contains: "Sharing session data"
+          required_facts:
+            - "Session data is shared through a secure peer-to-peer channel such as Olm."
+
+  # ---------------------------------------------------------------------------
+  # Clarification: router only
+  # ---------------------------------------------------------------------------
+
+  - id: clarify-001
+    question: "And what about that other thing?"
+    router:
+      intent: matrix_question
+      needs_clarification: true
+      clarification_question: required_non_empty
+      corpus_hint: null
+      api_family_hint: null
+    retrieval:
+      evaluate: false
+
+  # ---------------------------------------------------------------------------
+  # Homeserver inspection: router only
+  # ---------------------------------------------------------------------------
+
+  - id: inspect-001
+    question: "Which Client-Server API versions does matrix.org currently support?"
+    router:
+      intent: homeserver_inspection
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: client-server
+    retrieval:
+      evaluate: false
+
+  - id: inspect-002
+    question: "Does chums.chat currently advertise support for room version 12?"
+    router:
+      intent: homeserver_inspection
+      needs_clarification: false
+      corpus_hint: room_versions
+      api_family_hint: null
+    retrieval:
+      evaluate: false
+
+  # ---------------------------------------------------------------------------
+  # Explicit live requests: router only
+  # ---------------------------------------------------------------------------
+
+  - id: live-001
+    question: "Call GET /_matrix/client/versions on matrix.org now and show me the response."
+    router:
+      intent: live_api_request
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: client-server
+    retrieval:
+      evaluate: false
+
+  - id: live-002
+    question: "Try the federation version endpoint against matrix.org and show the current result."
+    router:
+      intent: live_api_request
+      needs_clarification: false
+      corpus_hint: core
+      api_family_hint: server-server
+    retrieval:
+      evaluate: false
+
+  # ---------------------------------------------------------------------------
+  # Conversation: router only
+  # ---------------------------------------------------------------------------
+
+  - id: conversation-001
+    question: "Hello — what kind of help can you provide?"
+    router:
+      intent: conversation
+      needs_clarification: false
+      corpus_hint: null
+      api_family_hint: null
+    retrieval:
+      evaluate: false
+
+  - id: conversation-002
+    question: "Great, that clears it up. Thank you."
+    router:
+      intent: conversation
+      needs_clarification: false
+      corpus_hint: null
+      api_family_hint: null
+    retrieval:
+      evaluate: false
+
+  # ---------------------------------------------------------------------------
+  # Out of scope: router only
+  # ---------------------------------------------------------------------------
+
+  - id: out-of-scope-001
+    question: "How do I center a div using CSS?"
+    router:
+      intent: out_of_scope
+      needs_clarification: false
+      corpus_hint: null
+      api_family_hint: null
+    retrieval:
+      evaluate: false
+
+  - id: out-of-scope-002
+    question: "What is the tallest mountain in Europe?"
+    router:
+      intent: out_of_scope
+      needs_clarification: false
+      corpus_hint: null
+      api_family_hint: null
+    retrieval:
+      evaluate: false

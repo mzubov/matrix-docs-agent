@@ -10,7 +10,8 @@ def build_chat_model(settings: AgentSettings) -> ChatOllama:
     return ChatOllama(
         base_url=settings.ollama_base_url,
         model=settings.generation_model,
-        # Default is granite3.1-moe:1b, the fastest on CPU (see docs/model-benchmark.md).
+        # Default is granite3.3:2b, the best router quality/latency trade-off
+        # (see docs/evaluation.md); docs/model-benchmark.md has the CPU speed context.
         # reasoning=False keeps `think` off for any hybrid model (e.g. qwen3 variants).
         reasoning=False,
         num_predict=settings.generation_num_predict,

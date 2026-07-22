@@ -75,15 +75,18 @@ The assistant is intended for developers building Matrix clients, bots, applicat
 │       │       └── client.py
 │       └── tests/
 │
-├── evals/
-│   └── questions.jsonl
+├── data/
+│   ├── sources.yaml            # ingestion manifest (build-side input)
+│   └── questions.yaml          # golden set: router + retrieval ground truth (eval input)
+│
+├── evals/                      # offline evaluation harness (Python; `python -m evals`)
 │
 ├── scripts/
 │   ├── setup-models.sh
 │   └── load_test.py
 │
 └── artifacts/
-    ├── evaluation/
+    ├── evaluation/             # `python -m evals` writes router/retrieval results here
     └── performance/
 ```
 
@@ -122,7 +125,7 @@ Services (Ollama + agent + UI). First-time — download the models into the volu
 ```bash
 cp .env.example .env
 docker compose up -d ollama
-./scripts/setup-models.sh   # pulls GENERATION_MODEL (granite3.1-moe:1b) + EMBEDDING_MODEL (embeddinggemma)
+./scripts/setup-models.sh   # pulls GENERATION_MODEL (granite3.3:2b) + EMBEDDING_MODEL (embeddinggemma)
 docker compose up -d
 ```
 
@@ -136,6 +139,17 @@ Quality gate — run before treating any change as complete:
 
 ```bash
 uv run ruff check . --fix && uv run ruff format . && uv run pyright && uv run pytest
+```
+
+Evaluation — score the router node and retrieval subgraph against the golden set
+(`data/questions.yaml`). Needs Ollama running + the built index; writes JSON to
+`artifacts/evaluation/` and renders `docs/evaluation.md`:
+
+```bash
+uv run python -m evals retrieval   # retrieval metrics (embedding-bound; top_k/threshold sweep)
+uv run python -m evals router      # router intent/hint accuracy across generation models
+uv run python -m evals report      # render docs/evaluation.md from the JSON artifacts
+uv run python -m evals all         # all of the above
 ```
 
 ## Architecture (non-obvious rules)

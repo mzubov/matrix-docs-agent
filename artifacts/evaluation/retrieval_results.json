@@ -1,0 +1,3902 @@
+{
+  "generated_at": "2026-07-21T20:56:53+00:00",
+  "dataset": {
+    "path": "data/questions.yaml",
+    "total_cases": 20,
+    "retrieval_cases": 11,
+    "spec_version": "v1.19"
+  },
+  "index": {
+    "embedding_model": "embeddinggemma",
+    "collection": "matrix-spec",
+    "persist_dir": "./data/index"
+  },
+  "configs": [
+    {
+      "label": "k=3",
+      "top_k": 3,
+      "threshold": 0.3,
+      "use_hints": true,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3directoryroomroomalias",
+              "score": 0.495716835077216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "PUT /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#put_matrixclientv3directoryroomroomalias",
+              "score": 0.46879102587809174,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.4107336577606382,
+              "relevant": true
+            },
+            {
+              "title": "Syncing",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#syncing",
+              "score": 0.3634782318885872,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.35388270103496045,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v1/auth_metadata",
+              "heading_path": [
+                "Client-Server API",
+                "Client Authentication",
+                "OAuth 2.0 API",
+                "Server metadata discovery",
+                "GET /_matrix/client/v1/auth_metadata"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv1auth_metadata",
+              "score": 0.33268873679277233,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Transactions",
+              "heading_path": [
+                "Server-Server API",
+                "Transactions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#transactions",
+              "score": 0.30740412587466226,
+              "relevant": true
+            },
+            {
+              "title": "EDUs",
+              "heading_path": [
+                "Server-Server API",
+                "EDUs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#edus",
+              "score": 0.30047573188850196,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/federation/v1/state_ids/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state_ids/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1state_idsroomid",
+              "score": 0.43017996078247356,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            },
+            {
+              "title": "Pushing events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#pushing-events",
+              "score": 0.4429996412534867,
+              "relevant": true
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.35705741239904354,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Identity Service API",
+              "heading_path": [
+                "Identity Service API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/",
+              "score": 0.3582229413477638,
+              "relevant": false
+            },
+            {
+              "title": "Security considerations",
+              "heading_path": [
+                "Identity Service API",
+                "Association lookup",
+                "Security considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#security-considerations",
+              "score": 0.35640021659021315,
+              "relevant": true
+            },
+            {
+              "title": "Privacy",
+              "heading_path": [
+                "Identity Service API",
+                "Privacy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#privacy",
+              "score": 0.33927911305387526,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.4906480864879018,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3978075986439835,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.39470837228558353,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Feature matrix",
+              "heading_path": [
+                "Room Versions",
+                "Feature matrix"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#feature-matrix",
+              "score": 0.45657800714454444,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 7",
+              "heading_path": [
+                "Room Version 7"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/",
+              "score": 0.426362805006539,
+              "relevant": true
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 7",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/#client-considerations",
+              "score": 0.4224558764432761,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.46318772880911385,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "facts_overlap": 0.3333333333333333,
+          "retrieved": [
+            {
+              "title": "Sharing session data",
+              "heading_path": [
+                "Megolm group ratchet",
+                "The Megolm protocol",
+                "Sharing session data"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#sharing-session-data",
+              "score": 0.40038993605224604,
+              "relevant": true
+            },
+            {
+              "title": "Background",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Background"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#background",
+              "score": 0.34074670846587307,
+              "relevant": true
+            },
+            {
+              "title": "Lack of Backward Secrecy",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Lack of Backward Secrecy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#lack-of-backward-secrecy",
+              "score": 0.3057054814391277,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "mean_hit": 1.0,
+      "mean_recall": 0.9242424242424242,
+      "mean_precision": 0.6363636363636364,
+      "mean_mrr": 0.9090909090909091,
+      "mean_facts_overlap": 0.712121212121212
+    },
+    {
+      "label": "k=5 (baseline)",
+      "top_k": 5,
+      "threshold": 0.3,
+      "use_hints": true,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3directoryroomroomalias",
+              "score": 0.495716835077216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "PUT /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#put_matrixclientv3directoryroomroomalias",
+              "score": 0.46879102587809174,
+              "relevant": false
+            },
+            {
+              "title": "URIs",
+              "heading_path": [
+                "Appendices",
+                "Identifier Grammar",
+                "URIs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/appendices/#uris",
+              "score": 0.41199722027899477,
+              "relevant": false
+            },
+            {
+              "title": "m.room.name",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "Instant Messaging",
+                "Events",
+                "m.room.name"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mroomname",
+              "score": 0.4104129202434703,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.8,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.4107336577606382,
+              "relevant": true
+            },
+            {
+              "title": "Syncing",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#syncing",
+              "score": 0.3634782318885872,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.35388270103496045,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3367592372751059,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3309067258908832,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v1/auth_metadata",
+              "heading_path": [
+                "Client-Server API",
+                "Client Authentication",
+                "OAuth 2.0 API",
+                "Server metadata discovery",
+                "GET /_matrix/client/v1/auth_metadata"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv1auth_metadata",
+              "score": 0.33268873679277233,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Transactions",
+              "heading_path": [
+                "Server-Server API",
+                "Transactions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#transactions",
+              "score": 0.30740412587466226,
+              "relevant": true
+            },
+            {
+              "title": "EDUs",
+              "heading_path": [
+                "Server-Server API",
+                "EDUs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#edus",
+              "score": 0.30047573188850196,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/federation/v1/state_ids/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state_ids/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1state_idsroomid",
+              "score": 0.43017996078247356,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            },
+            {
+              "title": "Pushing events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#pushing-events",
+              "score": 0.4429996412534867,
+              "relevant": true
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.35705741239904354,
+              "relevant": true
+            },
+            {
+              "title": "Querying",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Querying"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#querying",
+              "score": 0.3336224580746826,
+              "relevant": true
+            },
+            {
+              "title": "Using /sync and /events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Client-Server API Extensions",
+                "Using /sync and /events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#using-sync-and-events",
+              "score": 0.3221658066845119,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Identity Service API",
+              "heading_path": [
+                "Identity Service API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/",
+              "score": 0.3582229413477638,
+              "relevant": false
+            },
+            {
+              "title": "Security considerations",
+              "heading_path": [
+                "Identity Service API",
+                "Association lookup",
+                "Security considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#security-considerations",
+              "score": 0.35640021659021315,
+              "relevant": true
+            },
+            {
+              "title": "Privacy",
+              "heading_path": [
+                "Identity Service API",
+                "Privacy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#privacy",
+              "score": 0.33927911305387526,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.4906480864879018,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3978075986439835,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.39470837228558353,
+              "relevant": true
+            },
+            {
+              "title": "Push Gateway API",
+              "heading_path": [
+                "Push Gateway API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/",
+              "score": 0.38888515296107584,
+              "relevant": false
+            },
+            {
+              "title": "Homeserver behaviour",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#homeserver-behaviour",
+              "score": 0.36316440645457504,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Feature matrix",
+              "heading_path": [
+                "Room Versions",
+                "Feature matrix"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#feature-matrix",
+              "score": 0.45657800714454444,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 7",
+              "heading_path": [
+                "Room Version 7"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/",
+              "score": 0.426362805006539,
+              "relevant": true
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 7",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/#client-considerations",
+              "score": 0.4224558764432761,
+              "relevant": true
+            },
+            {
+              "title": "Room Versions",
+              "heading_path": [
+                "Room Versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/",
+              "score": 0.40071944011390426,
+              "relevant": false
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 10",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v10/#client-considerations",
+              "score": 0.33371724633698363,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.46318772880911385,
+              "relevant": false
+            },
+            {
+              "title": "Unchanged from v11",
+              "heading_path": [
+                "Room Version 12",
+                "Unchanged from v11"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#unchanged-from-v11",
+              "score": 0.41705682300218205,
+              "relevant": false
+            },
+            {
+              "title": "Server implementation components",
+              "heading_path": [
+                "Room Version 12",
+                "Server implementation components"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#server-implementation-components",
+              "score": 0.39297377658826915,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 0.3333333333333333,
+          "retrieved": [
+            {
+              "title": "Sharing session data",
+              "heading_path": [
+                "Megolm group ratchet",
+                "The Megolm protocol",
+                "Sharing session data"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#sharing-session-data",
+              "score": 0.40038993605224604,
+              "relevant": true
+            },
+            {
+              "title": "Background",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Background"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#background",
+              "score": 0.34074670846587307,
+              "relevant": true
+            },
+            {
+              "title": "Lack of Backward Secrecy",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Lack of Backward Secrecy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#lack-of-backward-secrecy",
+              "score": 0.3057054814391277,
+              "relevant": false
+            },
+            {
+              "title": "Dependency on secure channel for key exchange",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Dependency on secure channel for key exchange"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#dependency-on-secure-channel-for-key-exchange",
+              "score": 0.30324751938082084,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "mean_hit": 1.0,
+      "mean_recall": 0.9242424242424242,
+      "mean_precision": 0.5484848484848485,
+      "mean_mrr": 0.9090909090909091,
+      "mean_facts_overlap": 0.712121212121212
+    },
+    {
+      "label": "k=10",
+      "top_k": 10,
+      "threshold": 0.3,
+      "use_hints": true,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3directoryroomroomalias",
+              "score": 0.495716835077216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "PUT /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#put_matrixclientv3directoryroomroomalias",
+              "score": 0.46879102587809174,
+              "relevant": false
+            },
+            {
+              "title": "URIs",
+              "heading_path": [
+                "Appendices",
+                "Identifier Grammar",
+                "URIs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/appendices/#uris",
+              "score": 0.41199722027899477,
+              "relevant": false
+            },
+            {
+              "title": "m.room.name",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "Instant Messaging",
+                "Events",
+                "m.room.name"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mroomname",
+              "score": 0.4104129202434703,
+              "relevant": false
+            },
+            {
+              "title": "Common Identifier Format",
+              "heading_path": [
+                "Appendices",
+                "Identifier Grammar",
+                "Common Identifier Format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/appendices/#common-identifier-format",
+              "score": 0.403134496680427,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/app/v1/rooms/{roomAlias}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Querying",
+                "GET /_matrix/app/v1/rooms/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#get_matrixappv1roomsroomalias",
+              "score": 0.3987707384261545,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/rooms/{roomId}/aliases",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/rooms/{roomId}/aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3roomsroomidaliases",
+              "score": 0.3756671004779377,
+              "relevant": false
+            },
+            {
+              "title": "POST /_matrix/client/v3/createRoom",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Creation",
+                "POST /_matrix/client/v3/createRoom"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#post_matrixclientv3createroom",
+              "score": 0.3749979771109788,
+              "relevant": false
+            },
+            {
+              "title": "DELETE /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "DELETE /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#delete_matrixclientv3directoryroomroomalias",
+              "score": 0.37395303029584814,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.7777777777777778,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.4107336577606382,
+              "relevant": true
+            },
+            {
+              "title": "Syncing",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#syncing",
+              "score": 0.3634782318885872,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.35388270103496045,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3367592372751059,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3309067258908832,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.33056162749527596,
+              "relevant": true
+            },
+            {
+              "title": "Syncing",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#syncing",
+              "score": 0.3187254437342646,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3172476909317756,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.31354981073712684,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v1/auth_metadata",
+              "heading_path": [
+                "Client-Server API",
+                "Client Authentication",
+                "OAuth 2.0 API",
+                "Server metadata discovery",
+                "GET /_matrix/client/v1/auth_metadata"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv1auth_metadata",
+              "score": 0.33268873679277233,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Transactions",
+              "heading_path": [
+                "Server-Server API",
+                "Transactions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#transactions",
+              "score": 0.30740412587466226,
+              "relevant": true
+            },
+            {
+              "title": "EDUs",
+              "heading_path": [
+                "Server-Server API",
+                "EDUs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#edus",
+              "score": 0.30047573188850196,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/federation/v1/state_ids/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state_ids/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1state_idsroomid",
+              "score": 0.43017996078247356,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            },
+            {
+              "title": "Pushing events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#pushing-events",
+              "score": 0.4429996412534867,
+              "relevant": true
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.35705741239904354,
+              "relevant": true
+            },
+            {
+              "title": "Querying",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Querying"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#querying",
+              "score": 0.3336224580746826,
+              "relevant": true
+            },
+            {
+              "title": "Using /sync and /events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Client-Server API Extensions",
+                "Using /sync and /events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#using-sync-and-events",
+              "score": 0.3221658066845119,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Identity Service API",
+              "heading_path": [
+                "Identity Service API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/",
+              "score": 0.3582229413477638,
+              "relevant": false
+            },
+            {
+              "title": "Security considerations",
+              "heading_path": [
+                "Identity Service API",
+                "Association lookup",
+                "Security considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#security-considerations",
+              "score": 0.35640021659021315,
+              "relevant": true
+            },
+            {
+              "title": "Privacy",
+              "heading_path": [
+                "Identity Service API",
+                "Privacy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#privacy",
+              "score": 0.33927911305387526,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.4906480864879018,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3978075986439835,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.39470837228558353,
+              "relevant": true
+            },
+            {
+              "title": "Push Gateway API",
+              "heading_path": [
+                "Push Gateway API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/",
+              "score": 0.38888515296107584,
+              "relevant": false
+            },
+            {
+              "title": "Homeserver behaviour",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#homeserver-behaviour",
+              "score": 0.36316440645457504,
+              "relevant": false
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.34992047580645136,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3457575051384848,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3417293622389046,
+              "relevant": true
+            },
+            {
+              "title": "Overview",
+              "heading_path": [
+                "Push Gateway API",
+                "Overview"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#overview",
+              "score": 0.3166486156270417,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2222222222222222,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Feature matrix",
+              "heading_path": [
+                "Room Versions",
+                "Feature matrix"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#feature-matrix",
+              "score": 0.45657800714454444,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 7",
+              "heading_path": [
+                "Room Version 7"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/",
+              "score": 0.426362805006539,
+              "relevant": true
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 7",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/#client-considerations",
+              "score": 0.4224558764432761,
+              "relevant": true
+            },
+            {
+              "title": "Room Versions",
+              "heading_path": [
+                "Room Versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/",
+              "score": 0.40071944011390426,
+              "relevant": false
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 10",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v10/#client-considerations",
+              "score": 0.33371724633698363,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 10",
+              "heading_path": [
+                "Room Version 10"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v10/",
+              "score": 0.32705243874141043,
+              "relevant": false
+            },
+            {
+              "title": "Server implementation components",
+              "heading_path": [
+                "Room Version 10",
+                "Server implementation components"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v10/#server-implementation-components",
+              "score": 0.31320226782430594,
+              "relevant": false
+            },
+            {
+              "title": "Room version grammar",
+              "heading_path": [
+                "Room Versions",
+                "Room version grammar"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#room-version-grammar",
+              "score": 0.30313178413481,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.3016249500068485,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.46318772880911385,
+              "relevant": false
+            },
+            {
+              "title": "Unchanged from v11",
+              "heading_path": [
+                "Room Version 12",
+                "Unchanged from v11"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#unchanged-from-v11",
+              "score": 0.41705682300218205,
+              "relevant": false
+            },
+            {
+              "title": "Server implementation components",
+              "heading_path": [
+                "Room Version 12",
+                "Server implementation components"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#server-implementation-components",
+              "score": 0.39297377658826915,
+              "relevant": false
+            },
+            {
+              "title": "Remove the creator property of m.room.create events",
+              "heading_path": [
+                "Room Version 11",
+                "Server implementation components",
+                "Event format",
+                "Remove the creator property of m.room.create events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v11/#remove-the-creator-property-of-mroomcreate-events",
+              "score": 0.36802891141600547,
+              "relevant": false
+            },
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Server implementation components",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format-1",
+              "score": 0.35696616447201746,
+              "relevant": false
+            },
+            {
+              "title": "Room Versions",
+              "heading_path": [
+                "Room Versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/",
+              "score": 0.3427319093244332,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 8",
+              "heading_path": [
+                "Room Version 8"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v8/",
+              "score": 0.32797090286415986,
+              "relevant": false
+            },
+            {
+              "title": "Authorisation rules",
+              "heading_path": [
+                "Room Version 12",
+                "Server implementation components",
+                "Authorisation rules"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#authorisation-rules",
+              "score": 0.32434926631846717,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 0.3333333333333333,
+          "retrieved": [
+            {
+              "title": "Sharing session data",
+              "heading_path": [
+                "Megolm group ratchet",
+                "The Megolm protocol",
+                "Sharing session data"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#sharing-session-data",
+              "score": 0.40038993605224604,
+              "relevant": true
+            },
+            {
+              "title": "Background",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Background"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#background",
+              "score": 0.34074670846587307,
+              "relevant": true
+            },
+            {
+              "title": "Lack of Backward Secrecy",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Lack of Backward Secrecy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#lack-of-backward-secrecy",
+              "score": 0.3057054814391277,
+              "relevant": false
+            },
+            {
+              "title": "Dependency on secure channel for key exchange",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Dependency on secure channel for key exchange"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#dependency-on-secure-channel-for-key-exchange",
+              "score": 0.30324751938082084,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "mean_hit": 1.0,
+      "mean_recall": 0.9242424242424242,
+      "mean_precision": 0.5181818181818182,
+      "mean_mrr": 0.9090909090909091,
+      "mean_facts_overlap": 0.712121212121212
+    },
+    {
+      "label": "k=5 · threshold=0.2",
+      "top_k": 5,
+      "threshold": 0.2,
+      "use_hints": true,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3directoryroomroomalias",
+              "score": 0.495716835077216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "PUT /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#put_matrixclientv3directoryroomroomalias",
+              "score": 0.46879102587809174,
+              "relevant": false
+            },
+            {
+              "title": "URIs",
+              "heading_path": [
+                "Appendices",
+                "Identifier Grammar",
+                "URIs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/appendices/#uris",
+              "score": 0.41199722027899477,
+              "relevant": false
+            },
+            {
+              "title": "m.room.name",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "Instant Messaging",
+                "Events",
+                "m.room.name"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mroomname",
+              "score": 0.4104129202434703,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.8,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.4107336577606382,
+              "relevant": true
+            },
+            {
+              "title": "Syncing",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#syncing",
+              "score": 0.3634782318885872,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.35388270103496045,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3367592372751059,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3309067258908832,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v1/auth_metadata",
+              "heading_path": [
+                "Client-Server API",
+                "Client Authentication",
+                "OAuth 2.0 API",
+                "Server metadata discovery",
+                "GET /_matrix/client/v1/auth_metadata"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv1auth_metadata",
+              "score": 0.33268873679277233,
+              "relevant": false
+            },
+            {
+              "title": "Client-Server API",
+              "heading_path": [
+                "Client-Server API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/",
+              "score": 0.2993710629890314,
+              "relevant": false
+            },
+            {
+              "title": "Client-Server API",
+              "heading_path": [
+                "Client-Server API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/",
+              "score": 0.2963029831516809,
+              "relevant": false
+            },
+            {
+              "title": "API Standards",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#api-standards",
+              "score": 0.29610801183046953,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transactions",
+              "heading_path": [
+                "Server-Server API",
+                "Transactions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#transactions",
+              "score": 0.30740412587466226,
+              "relevant": true
+            },
+            {
+              "title": "EDUs",
+              "heading_path": [
+                "Server-Server API",
+                "EDUs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#edus",
+              "score": 0.30047573188850196,
+              "relevant": false
+            },
+            {
+              "title": "Server-Server API",
+              "heading_path": [
+                "Server-Server API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/",
+              "score": 0.29879959387007216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/federation/v1/send/{txnId}",
+              "heading_path": [
+                "Server-Server API",
+                "Transactions",
+                "PUT /_matrix/federation/v1/send/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#put_matrixfederationv1sendtxnid",
+              "score": 0.2851776481376542,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/federation/v1/event/{eventId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/event/{eventId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1eventeventid",
+              "score": 0.21100458955509016,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/federation/v1/state_ids/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state_ids/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1state_idsroomid",
+              "score": 0.43017996078247356,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/federation/v1/state/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1stateroomid",
+              "score": 0.29436536608508956,
+              "relevant": false
+            },
+            {
+              "title": "Server-Server API",
+              "heading_path": [
+                "Server-Server API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/",
+              "score": 0.2216798805207174,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/federation/v2/send_join/{roomId}/{eventId}",
+              "heading_path": [
+                "Server-Server API",
+                "Joining Rooms",
+                "PUT /_matrix/federation/v2/send_join/{roomId}/{eventId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#put_matrixfederationv2send_joinroomideventid",
+              "score": 0.2204658826962097,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/federation/v1/query/{queryType}",
+              "heading_path": [
+                "Server-Server API",
+                "Querying for information",
+                "GET /_matrix/federation/v1/query/{queryType}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1queryquerytype",
+              "score": 0.22016006516341458,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            },
+            {
+              "title": "Pushing events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#pushing-events",
+              "score": 0.4429996412534867,
+              "relevant": true
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.35705741239904354,
+              "relevant": true
+            },
+            {
+              "title": "Querying",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Querying"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#querying",
+              "score": 0.3336224580746826,
+              "relevant": true
+            },
+            {
+              "title": "Using /sync and /events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Client-Server API Extensions",
+                "Using /sync and /events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#using-sync-and-events",
+              "score": 0.3221658066845119,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Identity Service API",
+              "heading_path": [
+                "Identity Service API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/",
+              "score": 0.3582229413477638,
+              "relevant": false
+            },
+            {
+              "title": "Security considerations",
+              "heading_path": [
+                "Identity Service API",
+                "Association lookup",
+                "Security considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#security-considerations",
+              "score": 0.35640021659021315,
+              "relevant": true
+            },
+            {
+              "title": "Privacy",
+              "heading_path": [
+                "Identity Service API",
+                "Privacy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#privacy",
+              "score": 0.33927911305387526,
+              "relevant": false
+            },
+            {
+              "title": "none",
+              "heading_path": [
+                "Identity Service API",
+                "Association lookup",
+                "Algorithms",
+                "none"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#none",
+              "score": 0.2887912346352812,
+              "relevant": true
+            },
+            {
+              "title": "Invitation storage",
+              "heading_path": [
+                "Identity Service API",
+                "Invitation storage"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#invitation-storage",
+              "score": 0.2874298914283794,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.4906480864879018,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3978075986439835,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.39470837228558353,
+              "relevant": true
+            },
+            {
+              "title": "Push Gateway API",
+              "heading_path": [
+                "Push Gateway API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/",
+              "score": 0.38888515296107584,
+              "relevant": false
+            },
+            {
+              "title": "Homeserver behaviour",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#homeserver-behaviour",
+              "score": 0.36316440645457504,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Feature matrix",
+              "heading_path": [
+                "Room Versions",
+                "Feature matrix"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#feature-matrix",
+              "score": 0.45657800714454444,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 7",
+              "heading_path": [
+                "Room Version 7"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/",
+              "score": 0.426362805006539,
+              "relevant": true
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 7",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/#client-considerations",
+              "score": 0.4224558764432761,
+              "relevant": true
+            },
+            {
+              "title": "Room Versions",
+              "heading_path": [
+                "Room Versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/",
+              "score": 0.40071944011390426,
+              "relevant": false
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 10",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v10/#client-considerations",
+              "score": 0.33371724633698363,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.46318772880911385,
+              "relevant": false
+            },
+            {
+              "title": "Unchanged from v11",
+              "heading_path": [
+                "Room Version 12",
+                "Unchanged from v11"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#unchanged-from-v11",
+              "score": 0.41705682300218205,
+              "relevant": false
+            },
+            {
+              "title": "Server implementation components",
+              "heading_path": [
+                "Room Version 12",
+                "Server implementation components"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#server-implementation-components",
+              "score": 0.39297377658826915,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.4,
+          "mrr": 1.0,
+          "facts_overlap": 0.3333333333333333,
+          "retrieved": [
+            {
+              "title": "Sharing session data",
+              "heading_path": [
+                "Megolm group ratchet",
+                "The Megolm protocol",
+                "Sharing session data"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#sharing-session-data",
+              "score": 0.40038993605224604,
+              "relevant": true
+            },
+            {
+              "title": "Background",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Background"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#background",
+              "score": 0.34074670846587307,
+              "relevant": true
+            },
+            {
+              "title": "Lack of Backward Secrecy",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Lack of Backward Secrecy"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#lack-of-backward-secrecy",
+              "score": 0.3057054814391277,
+              "relevant": false
+            },
+            {
+              "title": "Dependency on secure channel for key exchange",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Limitations",
+                "Dependency on secure channel for key exchange"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#dependency-on-secure-channel-for-key-exchange",
+              "score": 0.30324751938082084,
+              "relevant": false
+            },
+            {
+              "title": "Overview",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Overview"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#overview",
+              "score": 0.29303112330178016,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "mean_hit": 1.0,
+      "mean_recall": 0.9242424242424242,
+      "mean_precision": 0.43636363636363634,
+      "mean_mrr": 0.9090909090909091,
+      "mean_facts_overlap": 0.893939393939394
+    },
+    {
+      "label": "k=5 · threshold=0.4",
+      "top_k": 5,
+      "threshold": 0.4,
+      "use_hints": true,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3directoryroomroomalias",
+              "score": 0.495716835077216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "PUT /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#put_matrixclientv3directoryroomroomalias",
+              "score": 0.46879102587809174,
+              "relevant": false
+            },
+            {
+              "title": "URIs",
+              "heading_path": [
+                "Appendices",
+                "Identifier Grammar",
+                "URIs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/appendices/#uris",
+              "score": 0.41199722027899477,
+              "relevant": false
+            },
+            {
+              "title": "m.room.name",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "Instant Messaging",
+                "Events",
+                "m.room.name"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mroomname",
+              "score": 0.4104129202434703,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.4107336577606382,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/federation/v1/state_ids/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state_ids/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1state_idsroomid",
+              "score": 0.43017996078247356,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            },
+            {
+              "title": "Pushing events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#pushing-events",
+              "score": 0.4429996412534867,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.4906480864879018,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Feature matrix",
+              "heading_path": [
+                "Room Versions",
+                "Feature matrix"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#feature-matrix",
+              "score": 0.45657800714454444,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 7",
+              "heading_path": [
+                "Room Version 7"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/",
+              "score": 0.426362805006539,
+              "relevant": true
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 7",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/#client-considerations",
+              "score": 0.4224558764432761,
+              "relevant": true
+            },
+            {
+              "title": "Room Versions",
+              "heading_path": [
+                "Room Versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/",
+              "score": 0.40071944011390426,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.46318772880911385,
+              "relevant": false
+            },
+            {
+              "title": "Unchanged from v11",
+              "heading_path": [
+                "Room Version 12",
+                "Unchanged from v11"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#unchanged-from-v11",
+              "score": 0.41705682300218205,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.3333333333333333,
+          "retrieved": [
+            {
+              "title": "Sharing session data",
+              "heading_path": [
+                "Megolm group ratchet",
+                "The Megolm protocol",
+                "Sharing session data"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#sharing-session-data",
+              "score": 0.40038993605224604,
+              "relevant": true
+            }
+          ]
+        }
+      ],
+      "mean_hit": 0.8181818181818182,
+      "mean_recall": 0.712121212121212,
+      "mean_precision": 0.6318181818181818,
+      "mean_mrr": 0.7727272727272727,
+      "mean_facts_overlap": 0.5757575757575757
+    },
+    {
+      "label": "k=5 · threshold=0.5",
+      "top_k": 5,
+      "threshold": 0.5,
+      "use_hints": true,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": []
+        }
+      ],
+      "mean_hit": 0.36363636363636365,
+      "mean_recall": 0.3181818181818182,
+      "mean_precision": 0.3181818181818182,
+      "mean_mrr": 0.36363636363636365,
+      "mean_facts_overlap": 0.3181818181818182
+    },
+    {
+      "label": "k=5 · no hints",
+      "top_k": 5,
+      "threshold": 0.3,
+      "use_hints": false,
+      "cases": [
+        {
+          "case_id": "matrix-001",
+          "question": "What is the difference between a Matrix room ID and a room alias?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Room Aliases",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Room structure",
+                "Room Aliases"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#room-aliases",
+              "score": 0.5417856164294428,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "GET /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3directoryroomroomalias",
+              "score": 0.495716835077216,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/client/v3/directory/room/{roomAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room aliases",
+                "PUT /_matrix/client/v3/directory/room/{roomAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#put_matrixclientv3directoryroomroomalias",
+              "score": 0.46879102587809174,
+              "relevant": false
+            },
+            {
+              "title": "URIs",
+              "heading_path": [
+                "Appendices",
+                "Identifier Grammar",
+                "URIs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/appendices/#uris",
+              "score": 0.41199722027899477,
+              "relevant": false
+            },
+            {
+              "title": "m.room.name",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "Instant Messaging",
+                "Events",
+                "m.room.name"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mroomname",
+              "score": 0.4104129202434703,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-002",
+          "question": "How does the since token make /sync incremental?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.8,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.4107336577606382,
+              "relevant": true
+            },
+            {
+              "title": "Syncing",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#syncing",
+              "score": 0.3634782318885872,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.35388270103496045,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3367592372751059,
+              "relevant": true
+            },
+            {
+              "title": "GET /_matrix/client/v3/sync",
+              "heading_path": [
+                "Client-Server API",
+                "Events",
+                "Syncing",
+                "GET /_matrix/client/v3/sync"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3sync",
+              "score": 0.3309067258908832,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-003",
+          "question": "Why do Matrix client PUT endpoints contain a transaction ID?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Transaction identifiers",
+              "heading_path": [
+                "Client-Server API",
+                "API Standards",
+                "Transaction identifiers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#transaction-identifiers",
+              "score": 0.5423484032976087,
+              "relevant": true
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.46533165469916604,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.4109212955302086,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.3894748295185917,
+              "relevant": false
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.3637671063882808,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-004",
+          "question": "What is the difference between PDUs and EDUs in a federation transaction?",
+          "hit": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "EDUs",
+              "heading_path": [
+                "Server-Server API",
+                "EDUs"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#edus",
+              "score": 0.30047573188850196,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-005",
+          "question": "How does the federation state_ids endpoint differ from the state endpoint?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "GET /_matrix/federation/v1/state_ids/{roomId}",
+              "heading_path": [
+                "Server-Server API",
+                "Retrieving events",
+                "GET /_matrix/federation/v1/state_ids/{roomId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/server-server-api/#get_matrixfederationv1state_idsroomid",
+              "score": 0.43017996078247356,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-006",
+          "question": "Can an application service block or modify events, and how does the homeserver decide which events it receives?",
+          "hit": 1.0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "facts_overlap": 0.5,
+          "retrieved": [
+            {
+              "title": "Application Services",
+              "heading_path": [
+                "Application Service API",
+                "Application Services"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#application-services",
+              "score": 0.5578922874689719,
+              "relevant": true
+            },
+            {
+              "title": "Pushing events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#pushing-events",
+              "score": 0.4429996412534867,
+              "relevant": true
+            },
+            {
+              "title": "PUT /_matrix/app/v1/transactions/{txnId}",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Pushing events",
+                "PUT /_matrix/app/v1/transactions/{txnId}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#put_matrixappv1transactionstxnid",
+              "score": 0.35705741239904354,
+              "relevant": true
+            },
+            {
+              "title": "Querying",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Homeserver -",
+                "Application Service API",
+                "Querying"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#querying",
+              "score": 0.3336224580746826,
+              "relevant": true
+            },
+            {
+              "title": "Using /sync and /events",
+              "heading_path": [
+                "Application Service API",
+                "Application Services",
+                "Client-Server API Extensions",
+                "Using /sync and /events"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/application-service-api/#using-sync-and-events",
+              "score": 0.3221658066845119,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-007",
+          "question": "How can an identity server look up a Matrix user ID from an email address without sending the address in plain text?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 0.25,
+          "facts_overlap": 0.0,
+          "retrieved": [
+            {
+              "title": "Identity",
+              "heading_path": [
+                "Matrix Specification",
+                "Architecture",
+                "Identity"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/#identity",
+              "score": 0.4435211663569605,
+              "relevant": false
+            },
+            {
+              "title": "Matrix User ID",
+              "heading_path": [
+                "Client-Server API",
+                "Client Authentication",
+                "Legacy API",
+                "User-Interactive Authentication API",
+                "Identifier types",
+                "Matrix User ID"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#matrix-user-id",
+              "score": 0.36239796601440444,
+              "relevant": false
+            },
+            {
+              "title": "Identity Service API",
+              "heading_path": [
+                "Identity Service API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/",
+              "score": 0.3582229413477638,
+              "relevant": false
+            },
+            {
+              "title": "Security considerations",
+              "heading_path": [
+                "Identity Service API",
+                "Association lookup",
+                "Security considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/identity-service-api/#security-considerations",
+              "score": 0.35640021659021315,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/client/v3/register/email/requestToken",
+              "heading_path": [
+                "Client-Server API",
+                "Client Authentication",
+                "Legacy API",
+                "Account registration",
+                "POST /_matrix/client/v3/register/email/requestToken"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#post_matrixclientv3registeremailrequesttoken",
+              "score": 0.3555008871366877,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-008",
+          "question": "What does the push notify endpoint send, and how does it report invalid push keys?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.6,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.4906480864879018,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.3978075986439835,
+              "relevant": true
+            },
+            {
+              "title": "POST /_matrix/push/v1/notify",
+              "heading_path": [
+                "Push Gateway API",
+                "Homeserver behaviour",
+                "POST /_matrix/push/v1/notify"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/#post_matrixpushv1notify",
+              "score": 0.39470837228558353,
+              "relevant": true
+            },
+            {
+              "title": "Push Gateway API",
+              "heading_path": [
+                "Push Gateway API"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/push-gateway-api/",
+              "score": 0.38888515296107584,
+              "relevant": false
+            },
+            {
+              "title": "GET /_matrix/client/v3/pushers",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "Push Notifications",
+                "Client behaviour",
+                "GET /_matrix/client/v3/pushers"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3pushers",
+              "score": 0.38246521855535087,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-009",
+          "question": "Which Matrix room version introduced knocking?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.4,
+          "mrr": 0.5,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Feature matrix",
+              "heading_path": [
+                "Room Versions",
+                "Feature matrix"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#feature-matrix",
+              "score": 0.45657800714454444,
+              "relevant": false
+            },
+            {
+              "title": "Room Version 7",
+              "heading_path": [
+                "Room Version 7"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/",
+              "score": 0.426362805006539,
+              "relevant": true
+            },
+            {
+              "title": "Client considerations",
+              "heading_path": [
+                "Room Version 7",
+                "Client considerations"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v7/#client-considerations",
+              "score": 0.4224558764432761,
+              "relevant": true
+            },
+            {
+              "title": "Room Versions",
+              "heading_path": [
+                "Room Versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/",
+              "score": 0.40071944011390426,
+              "relevant": false
+            },
+            {
+              "title": "POST /_matrix/client/v3/knock/{roomIdOrAlias}",
+              "heading_path": [
+                "Client-Server API",
+                "Rooms",
+                "Room membership",
+                "Joining rooms",
+                "Knocking on rooms",
+                "POST /_matrix/client/v3/knock/{roomIdOrAlias}"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#post_matrixclientv3knockroomidoralias",
+              "score": 0.3854652312323563,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-010",
+          "question": "What changed in room version 12 regarding room IDs and room creators?",
+          "hit": 1.0,
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0,
+          "facts_overlap": 1.0,
+          "retrieved": [
+            {
+              "title": "Event format",
+              "heading_path": [
+                "Room Version 12",
+                "Client considerations",
+                "Event format"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#event-format",
+              "score": 0.6017830039838528,
+              "relevant": true
+            },
+            {
+              "title": "Room Version 12",
+              "heading_path": [
+                "Room Version 12"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/",
+              "score": 0.551011688009023,
+              "relevant": false
+            },
+            {
+              "title": "Complete list of room versions",
+              "heading_path": [
+                "Room Versions",
+                "Complete list of room versions"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/#complete-list-of-room-versions",
+              "score": 0.46318772880911385,
+              "relevant": false
+            },
+            {
+              "title": "Unchanged from v11",
+              "heading_path": [
+                "Room Version 12",
+                "Unchanged from v11"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#unchanged-from-v11",
+              "score": 0.41705682300218205,
+              "relevant": false
+            },
+            {
+              "title": "Server implementation components",
+              "heading_path": [
+                "Room Version 12",
+                "Server implementation components"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/rooms/v12/#server-implementation-components",
+              "score": 0.39297377658826915,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "case_id": "matrix-011",
+          "question": "Why is Megolm used for group rooms instead of Olm, and how is a Megolm session shared?",
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "precision": 0.4,
+          "mrr": 1.0,
+          "facts_overlap": 0.3333333333333333,
+          "retrieved": [
+            {
+              "title": "Sharing session data",
+              "heading_path": [
+                "Megolm group ratchet",
+                "The Megolm protocol",
+                "Sharing session data"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#sharing-session-data",
+              "score": 0.40038993605224604,
+              "relevant": true
+            },
+            {
+              "title": "m.megolm.v1.aes-sha2",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "End-to-End Encryption",
+                "Messaging Algorithms",
+                "m.megolm.v1.aes-sha2"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mmegolmv1aes-sha2",
+              "score": 0.34492409335603036,
+              "relevant": false
+            },
+            {
+              "title": "Background",
+              "heading_path": [
+                "Megolm group ratchet",
+                "Background"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/olm-megolm/megolm/#background",
+              "score": 0.34074670846587307,
+              "relevant": true
+            },
+            {
+              "title": "m.megolm.v1.aes-sha2",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "End-to-End Encryption",
+                "Messaging Algorithms",
+                "m.megolm.v1.aes-sha2"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mmegolmv1aes-sha2",
+              "score": 0.3299204896357283,
+              "relevant": false
+            },
+            {
+              "title": "m.room_key",
+              "heading_path": [
+                "Client-Server API",
+                "Modules",
+                "End-to-End Encryption",
+                "Protocol definitions",
+                "Events",
+                "m.room_key"
+              ],
+              "source_url": "https://spec.matrix.org/v1.19/client-server-api/#mroom_key",
+              "score": 0.3283549870946396,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "mean_hit": 0.9090909090909091,
+      "mean_recall": 0.8333333333333333,
+      "mean_precision": 0.45454545454545453,
+      "mean_mrr": 0.7954545454545454,
+      "mean_facts_overlap": 0.712121212121212
+    }
+  ],
+  "subgraph": {
+    "top_k": 5,
+    "threshold": 0.3,
+    "max_attempts": 2,
+    "cases": [
+      {
+        "case_id": "matrix-001",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 5
+      },
+      {
+        "case_id": "matrix-002",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 5
+      },
+      {
+        "case_id": "matrix-003",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 2
+      },
+      {
+        "case_id": "matrix-004",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 2
+      },
+      {
+        "case_id": "matrix-005",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 1
+      },
+      {
+        "case_id": "matrix-006",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 5
+      },
+      {
+        "case_id": "matrix-007",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 3
+      },
+      {
+        "case_id": "matrix-008",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 5
+      },
+      {
+        "case_id": "matrix-009",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 5
+      },
+      {
+        "case_id": "matrix-010",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 5
+      },
+      {
+        "case_id": "matrix-011",
+        "status": "strong",
+        "attempts": 1,
+        "relevant_chunk_count": 4
+      }
+    ]
+  }
+}

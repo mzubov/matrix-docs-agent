@@ -1716,6 +1716,11 @@ dev = [
     { name = "pytest-cov" },
     { name = "ruff" },
 ]
+evals = [
+    { name = "matrix-docs-agent" },
+    { name = "pyyaml" },
+    { name = "typer" },
+]
 ingest = [
     { name = "beautifulsoup4" },
     { name = "httpx" },
@@ -1754,6 +1759,11 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "ruff" },
+]
+evals = [
+    { name = "matrix-docs-agent", editable = "services/agent" },
+    { name = "pyyaml" },
+    { name = "typer" },
 ]
 ingest = [
     { name = "beautifulsoup4" },
