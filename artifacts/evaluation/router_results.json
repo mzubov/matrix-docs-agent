@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-21T21:38:45+00:00",
+  "generated_at": "2026-07-22T08:56:30+00:00",
   "dataset": {
     "path": "data/questions.yaml",
     "total_cases": 20,
@@ -28,7 +28,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 12.309504397999262,
+          "latencies": [
+            0.8131996709853411,
+            0.9761639320058748
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -54,7 +57,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.9389475159987342,
+          "latencies": [
+            1.1139710269926582,
+            0.8654939160041977
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -80,7 +86,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.1464832430065144,
+          "latencies": [
+            1.4287209589965641,
+            0.8450383409799542
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -106,7 +115,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.1394197499903385,
+          "latencies": [
+            1.0031711220217403,
+            0.5996735199878458
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -132,7 +144,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.9805073910101783,
+          "latencies": [
+            0.9656776800111402,
+            0.6526200829830486
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -158,7 +173,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.1590515319840051,
+          "latencies": [
+            2.1266873690183274,
+            0.5638558919890784
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -184,7 +202,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.0909367759886663,
+          "latencies": [
+            1.2923189039865974,
+            0.5907419900177047
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -210,7 +231,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.0488206809968688,
+          "latencies": [
+            0.9650688730180264,
+            0.7164195399964228
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -232,11 +256,14 @@
             "intent": "matrix_question",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": null,
+            "corpus_hint": "core",
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.9083910720073618,
+          "latencies": [
+            1.2886037130083423,
+            0.606422859011218
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -262,7 +289,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.9388653229980264,
+          "latencies": [
+            1.0458140749833547,
+            0.5904771180066746
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -288,7 +318,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.897228168003494,
+          "latencies": [
+            1.5094711120182183,
+            0.8092909210245125
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -314,7 +347,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.0973695409775246,
+          "latencies": [
+            1.1663328559952788,
+            0.7148689190216828
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -340,7 +376,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.834487040003296,
+          "latencies": [
+            1.7377028010087088,
+            0.9598738120112102
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -366,7 +405,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.588165224995464,
+          "latencies": [
+            0.9628555639937986,
+            0.593301902001258
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -392,7 +434,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.1194926890020724,
+          "latencies": [
+            1.1061791880056262,
+            0.680175777990371
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -418,7 +463,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.0320218419947196,
+          "latencies": [
+            0.9715915870037861,
+            0.5733700479904655
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -444,7 +492,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.848289231013041,
+          "latencies": [
+            0.8603171699796803,
+            0.6133338100044057
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -470,7 +521,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.8371359139855485,
+          "latencies": [
+            0.894996468006866,
+            0.6265921919839457
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -496,7 +550,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.8319838540046476,
+          "latencies": [
+            0.9428832639823668,
+            0.7737848160031717
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -522,7 +579,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 0.846833040995989,
+          "latencies": [
+            0.8626267159997951,
+            0.9141727160022128
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -538,7 +598,10 @@
       "api_family_hint_accuracy": 0.5,
       "exact_match_accuracy": 0.0,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 1.7296967113477877,
+      "mean_latency_s": 0.9330965556007869,
+      "warm_p50_s": 0.8802451920055319,
+      "warm_p95_s": 1.5208826964677422,
+      "cold_start_s": 11.624244734994136,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -579,7 +642,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 23.090026891004527,
+          "latencies": [
+            2.6664046400110237,
+            2.3445628710032906
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -605,7 +671,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.6756992300215643,
+          "latencies": [
+            1.6589406120183412,
+            2.3811454940005206
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -631,7 +700,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.046584277006332,
+          "latencies": [
+            4.923286325996742,
+            2.9729821059736423
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -657,7 +729,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.975281446997542,
+          "latencies": [
+            2.6209448070148937,
+            4.183268593013054
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -683,7 +758,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.7442679140076507,
+          "latencies": [
+            1.6922403830103576,
+            1.1591865369991865
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -709,7 +787,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.222614191006869,
+          "latencies": [
+            1.7798586309945676,
+            1.1368966580193955
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -735,7 +816,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.6527225080062635,
+          "latencies": [
+            1.8078802139789332,
+            1.4566966319980565
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -761,7 +845,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.9319976609840523,
+          "latencies": [
+            2.823510746995453,
+            1.2158389200048987
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -787,7 +874,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.7434423259983305,
+          "latencies": [
+            2.2424251990159974,
+            1.8455718529876322
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -813,7 +903,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.228592345985817,
+          "latencies": [
+            3.50223149501835,
+            3.2349313859886024
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -839,7 +932,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.1822086030151695,
+          "latencies": [
+            1.8735911490221042,
+            1.1844931790255941
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -865,7 +961,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.6997825750149786,
+          "latencies": [
+            2.3864503119839355,
+            2.9183102620008867
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -891,7 +990,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 4.665330568997888,
+          "latencies": [
+            3.964008848008234,
+            2.4724440049903933
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -913,16 +1015,19 @@
             "intent": "matrix_question",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": null,
-            "api_family_hint": null
+            "corpus_hint": "core",
+            "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 3.0446567650069483,
+          "latencies": [
+            2.916835830983473,
+            1.1085263889981434
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
           "corpus_hint_correct": false,
-          "api_family_hint_correct": true,
+          "api_family_hint_correct": false,
           "exact_match": false
         },
         {
@@ -943,7 +1048,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 3.9666655870096292,
+          "latencies": [
+            3.320421987998998,
+            2.371540014020866
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -966,10 +1074,13 @@
             "needs_clarification": false,
             "clarification_question": null,
             "corpus_hint": null,
-            "api_family_hint": null
+            "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 1.804515518975677,
+          "latencies": [
+            2.9257707399956416,
+            3.1157485349976923
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -995,7 +1106,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.2163936809811275,
+          "latencies": [
+            4.191825354995672,
+            3.1517630300077144
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1021,7 +1135,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.793216626974754,
+          "latencies": [
+            1.3846673800144345,
+            2.5601498589967377
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1047,7 +1164,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.657219112006715,
+          "latencies": [
+            3.346292155998526,
+            2.8513976609974634
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1073,7 +1193,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.022158339997986,
+          "latencies": [
+            2.8741820190043654,
+            3.0776227040041704
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1086,10 +1209,13 @@
       "needs_clarification_accuracy": 0.95,
       "clarification_accuracy": 0.95,
       "corpus_hint_accuracy": 0.3,
-      "api_family_hint_accuracy": 0.6,
+      "api_family_hint_accuracy": 0.55,
       "exact_match_accuracy": 0.0,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 4.318168808449991,
+      "mean_latency_s": 2.5411211380021994,
+      "warm_p50_s": 2.5905473330058157,
+      "warm_p95_s": 4.1836964311121845,
+      "cold_start_s": 20.449433221976506,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -1129,7 +1255,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 18.70627031798358,
+          "latencies": [
+            0.9325811419985257,
+            0.9326353769865818
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1155,7 +1284,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.788315315003274,
+          "latencies": [
+            1.9780230430187657,
+            1.3131196929898579
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1181,7 +1313,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.070345468004234,
+          "latencies": [
+            1.8733126930019353,
+            1.2409657719836105
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1207,7 +1342,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.5329798830207437,
+          "latencies": [
+            1.7103049799916334,
+            0.950618841976393
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1233,7 +1371,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.6243631210236344,
+          "latencies": [
+            1.4547423390031327,
+            0.9297205120092258
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1259,7 +1400,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.9021210789796896,
+          "latencies": [
+            1.776241341023706,
+            0.9354891149851028
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1285,7 +1429,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.0915118840057403,
+          "latencies": [
+            2.1692871139966883,
+            1.293226487992797
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1311,7 +1458,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.7288751080050133,
+          "latencies": [
+            1.7103611390048172,
+            1.0089916239958256
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1337,7 +1487,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.5363792510179337,
+          "latencies": [
+            1.5571040959912352,
+            1.4399577630101703
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1363,7 +1516,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.8048133339907508,
+          "latencies": [
+            4.093352547992254,
+            1.949281665001763
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1389,7 +1545,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.099937961989781,
+          "latencies": [
+            2.1613654989923816,
+            0.9456377320166212
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1415,7 +1574,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.5191363579942845,
+          "latencies": [
+            1.4203217180038337,
+            0.9703807740006596
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -1437,17 +1599,20 @@
             "intent": "homeserver_inspection",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": "core",
-            "api_family_hint": "client-server"
+            "corpus_hint": null,
+            "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.4406135859899223,
+          "latencies": [
+            1.6421183799975552,
+            1.1548560459923465
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
-          "corpus_hint_correct": true,
-          "api_family_hint_correct": true,
-          "exact_match": true
+          "corpus_hint_correct": false,
+          "api_family_hint_correct": false,
+          "exact_match": false
         },
         {
           "case_id": "inspect-002",
@@ -1467,7 +1632,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.0655965009937063,
+          "latencies": [
+            1.7665184070065152,
+            1.1599438010016456
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1493,7 +1661,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.99033373297425,
+          "latencies": [
+            2.2869659359857906,
+            1.2036110420012847
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1519,7 +1690,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.517811569996411,
+          "latencies": [
+            1.654165162006393,
+            1.3127237879962195
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1545,7 +1719,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.6491988750058226,
+          "latencies": [
+            1.7184946699999273,
+            1.3987756350252312
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1571,7 +1748,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.760266749013681,
+          "latencies": [
+            2.4016674750018865,
+            1.1851477829914074
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1597,7 +1777,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.356615716998931,
+          "latencies": [
+            1.5507142090064008,
+            0.9957379399857018
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1623,7 +1806,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.3684546230069827,
+          "latencies": [
+            1.3571430399897508,
+            0.966043972002808
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1635,11 +1821,14 @@
       "intent_accuracy": 0.9,
       "needs_clarification_accuracy": 0.95,
       "clarification_accuracy": 0.95,
-      "corpus_hint_accuracy": 0.3,
-      "api_family_hint_accuracy": 0.55,
-      "exact_match_accuracy": 0.15,
+      "corpus_hint_accuracy": 0.25,
+      "api_family_hint_accuracy": 0.5,
+      "exact_match_accuracy": 0.1,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 3.2276970217499183,
+      "mean_latency_s": 1.5125412573739596,
+      "warm_p50_s": 1.4095486765145324,
+      "warm_p95_s": 2.292701012936595,
+      "cold_start_s": 17.139430233015446,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -1679,7 +1868,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 30.02942744200118,
+          "latencies": [
+            4.5612167959916405,
+            5.128728764975676
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1705,7 +1897,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.788692705013091,
+          "latencies": [
+            7.493729884008644,
+            5.618732027010992
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1731,7 +1926,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 6.828632560005644,
+          "latencies": [
+            6.820920875994489,
+            4.86056039299001
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1757,7 +1955,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.806125157017959,
+          "latencies": [
+            7.506204689008882,
+            5.604348986002151
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1783,7 +1984,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.7037663079972845,
+          "latencies": [
+            4.076834968989715,
+            4.725711061997572
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1804,16 +2008,19 @@
           "predicted": {
             "intent": "matrix_question",
             "needs_clarification": false,
-            "clarification_question": "What factors does the homeserver consider when deciding which events to accept or block?",
-            "corpus_hint": null,
-            "api_family_hint": null
+            "clarification_question": "What specific aspects of event handling does an application service need to understand to block or modify events?",
+            "corpus_hint": "core",
+            "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 5.863916981994407,
+          "latencies": [
+            8.407775822997792,
+            3.415044287976343
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
-          "corpus_hint_correct": false,
+          "corpus_hint_correct": true,
           "api_family_hint_correct": false,
           "exact_match": false
         },
@@ -1830,12 +2037,15 @@
           "predicted": {
             "intent": "matrix_question",
             "needs_clarification": false,
-            "clarification_question": "What specific mechanisms or protocols does the Identity Server use to securely look up a Matrix user ID from an email address without transmitting the address in plain text?",
+            "clarification_question": "What specific mechanisms or protocols does the identity server use to securely look up a Matrix user ID from an email address without transmitting the address in plain text?",
             "corpus_hint": "core",
             "api_family_hint": "identity-service"
           },
           "error": null,
-          "latency_s": 8.514322741975775,
+          "latencies": [
+            11.134456216997933,
+            8.492243957996834
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1861,7 +2071,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.059780676005175,
+          "latencies": [
+            4.375379244011128,
+            2.740921386022819
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1887,7 +2100,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 5.580991810973501,
+          "latencies": [
+            3.983702102996176,
+            3.133292579994304
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1913,7 +2129,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 5.362691546004498,
+          "latencies": [
+            5.1100290740141645,
+            3.6742553350050002
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1939,7 +2158,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.495449244976044,
+          "latencies": [
+            6.541669601021567,
+            5.70665379500133
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -1965,7 +2187,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.1447868649847806,
+          "latencies": [
+            3.3791225739987567,
+            4.666536245000316
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -1991,7 +2216,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.481468715996016,
+          "latencies": [
+            4.5495175429969095,
+            3.856037143006688
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2017,7 +2245,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.298337576998165,
+          "latencies": [
+            5.914960516005522,
+            5.514911989012035
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2043,7 +2274,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.212499173998367,
+          "latencies": [
+            4.701504751021275,
+            2.6015597880177666
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2069,7 +2303,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 5.510750157001894,
+          "latencies": [
+            3.5061996250005905,
+            2.635742701997515
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2095,7 +2332,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.979409898980521,
+          "latencies": [
+            5.368147666013101,
+            4.844017248018645
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2121,7 +2361,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.259543911990477,
+          "latencies": [
+            4.840927280980395,
+            3.093878040002892
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2147,7 +2390,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 1.9638225120143034,
+          "latencies": [
+            1.850494084006641,
+            0.9793990250036586
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2173,7 +2419,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.096839906997047,
+          "latencies": [
+            6.103246140992269,
+            8.503978908003774
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2185,11 +2434,14 @@
       "intent_accuracy": 0.85,
       "needs_clarification_accuracy": 0.95,
       "clarification_accuracy": 0.95,
-      "corpus_hint_accuracy": 0.85,
+      "corpus_hint_accuracy": 0.9,
       "api_family_hint_accuracy": 0.6,
       "exact_match_accuracy": 0.35,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 7.749062794646306,
+      "mean_latency_s": 5.000564828002098,
+      "warm_p50_s": 4.783319171488984,
+      "warm_p95_s": 8.492830705497182,
+      "cold_start_s": 24.28417527899728,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -2230,7 +2482,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 41.04549254197627,
+          "latencies": [
+            6.872434140997939,
+            5.8017006299924105
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2256,7 +2511,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 10.887290810991544,
+          "latencies": [
+            7.354288267000811,
+            8.2709840000025
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2278,15 +2536,18 @@
             "intent": "matrix_question",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": "core",
+            "corpus_hint": "room_versions",
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.362875976017676,
+          "latencies": [
+            9.248988718027249,
+            6.47525850700913
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
-          "corpus_hint_correct": true,
+          "corpus_hint_correct": false,
           "api_family_hint_correct": false,
           "exact_match": false
         },
@@ -2308,7 +2569,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.797402591997525,
+          "latencies": [
+            8.06723788700765,
+            6.526280179998139
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2334,7 +2598,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.654417485988233,
+          "latencies": [
+            7.360535631974926,
+            5.756910716998391
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2360,7 +2627,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.935824609012343,
+          "latencies": [
+            10.873878195998259,
+            7.227456438995432
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2386,7 +2656,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.541352995001944,
+          "latencies": [
+            12.54186040800414,
+            5.835553708981024
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2412,7 +2685,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.184970605012495,
+          "latencies": [
+            7.560530064016348,
+            6.873213715996826
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2438,7 +2714,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.375775519001763,
+          "latencies": [
+            7.454129640973406,
+            5.968807239987655
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2464,7 +2743,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.561231919011334,
+          "latencies": [
+            8.648937287012814,
+            7.041452673001913
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2490,7 +2772,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.081906609004363,
+          "latencies": [
+            9.050152389972936,
+            9.43480708100833
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2516,7 +2801,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.446791521011619,
+          "latencies": [
+            6.543560816993704,
+            5.898355388024356
+          ],
           "intent_correct": false,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -2542,7 +2830,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.485176093003247,
+          "latencies": [
+            8.792530862003332,
+            6.567268427985255
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2568,7 +2859,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.498251712997444,
+          "latencies": [
+            8.509358730982058,
+            9.146196690009674
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2594,7 +2888,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.180590942007257,
+          "latencies": [
+            6.813529525999911,
+            6.526152008009376
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2620,7 +2917,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 9.321828740998171,
+          "latencies": [
+            10.635024550982052,
+            6.346477543993387
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2646,7 +2946,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.52078316299594,
+          "latencies": [
+            2.6529963850043714,
+            1.7031935100094415
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2672,7 +2975,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.3167412180046085,
+          "latencies": [
+            5.943009728012839,
+            6.301323116989806
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2698,7 +3004,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.245924145012395,
+          "latencies": [
+            7.426175292988773,
+            5.805167992017232
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2724,7 +3033,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.189088143000845,
+          "latencies": [
+            8.253043197997613,
+            5.7398734420130495
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2736,11 +3048,14 @@
       "intent_accuracy": 0.9,
       "needs_clarification_accuracy": 0.95,
       "clarification_accuracy": 0.95,
-      "corpus_hint_accuracy": 0.55,
+      "corpus_hint_accuracy": 0.5,
       "api_family_hint_accuracy": 0.55,
       "exact_match_accuracy": 0.4,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 9.831685867102351,
+      "mean_latency_s": 7.246215868324361,
+      "warm_p50_s": 6.95733319449937,
+      "warm_p95_s": 10.646967233232862,
+      "cold_start_s": 41.62075112800812,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 11,
@@ -2782,7 +3097,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 37.59734576600022,
+          "latencies": [
+            4.2962200390174985,
+            3.006726623978466
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2808,7 +3126,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.762416111014318,
+          "latencies": [
+            3.889812276000157,
+            2.919328908988973
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2834,7 +3155,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.7199869850010145,
+          "latencies": [
+            4.341983441001503,
+            3.172332750982605
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2860,7 +3184,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.048763441009214,
+          "latencies": [
+            5.7098197620071005,
+            3.6993196529801935
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2886,7 +3213,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.607663408009103,
+          "latencies": [
+            5.063864335999824,
+            3.1438001159986015
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2912,7 +3242,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.4051048519904725,
+          "latencies": [
+            5.599007945013,
+            5.876715619000606
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -2934,15 +3267,18 @@
             "intent": "matrix_question",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": "cryptography",
+            "corpus_hint": "core",
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.026287874003174,
+          "latencies": [
+            5.193445396027528,
+            3.416145477007376
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
-          "corpus_hint_correct": false,
+          "corpus_hint_correct": true,
           "api_family_hint_correct": false,
           "exact_match": false
         },
@@ -2960,15 +3296,18 @@
             "intent": "matrix_question",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": "core",
+            "corpus_hint": "cryptography",
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.155578910984332,
+          "latencies": [
+            4.894296031008707,
+            7.063556635985151
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
-          "corpus_hint_correct": true,
+          "corpus_hint_correct": false,
           "api_family_hint_correct": false,
           "exact_match": false
         },
@@ -2990,7 +3329,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.03052411499084,
+          "latencies": [
+            3.955657048005378,
+            3.0438324050046504
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3016,7 +3358,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.866660508007044,
+          "latencies": [
+            4.613052627013531,
+            3.1611643840151373
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3042,7 +3387,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.615966137003852,
+          "latencies": [
+            6.682733421999728,
+            4.267324760003248
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3068,7 +3416,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.196934356994461,
+          "latencies": [
+            5.925994111981709,
+            4.336441651976202
+          ],
           "intent_correct": false,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -3094,7 +3445,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.8666777320031542,
+          "latencies": [
+            2.964658031007275,
+            2.7601971120166127
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3120,7 +3474,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.905228901014198,
+          "latencies": [
+            6.253183171007549,
+            3.322656022995943
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3146,7 +3503,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.840221024991479,
+          "latencies": [
+            7.368125319015235,
+            3.2070613789837807
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3172,7 +3532,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.518229295994388,
+          "latencies": [
+            7.044821232993854,
+            5.799313266004901
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3198,7 +3561,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.839104879007209,
+          "latencies": [
+            2.6706412010244094,
+            1.7396449820080306
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3224,7 +3590,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.689503139001317,
+          "latencies": [
+            6.186346481001237,
+            8.336582430987619
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3250,7 +3619,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.6543326639803126,
+          "latencies": [
+            2.862193634995492,
+            2.0960074169852305
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3276,7 +3648,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.819795729999896,
+          "latencies": [
+            3.0232384740083944,
+            2.197630513983313
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3292,7 +3667,10 @@
       "api_family_hint_accuracy": 0.5,
       "exact_match_accuracy": 0.4,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 6.75831629155,
+      "mean_latency_s": 4.377621902250394,
+      "warm_p50_s": 4.111490904004313,
+      "warm_p95_s": 7.078785070136655,
+      "cold_start_s": 41.72332161801751,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 11,
@@ -3334,7 +3712,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 58.08517162699718,
+          "latencies": [
+            11.868151108996244,
+            8.805929304013262
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3360,7 +3741,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.7879685280204285,
+          "latencies": [
+            8.851136331009911,
+            6.802445339009864
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3386,7 +3770,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.664324826007942,
+          "latencies": [
+            7.4833056169736665,
+            6.051851702010026
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3412,7 +3799,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.434492007974768,
+          "latencies": [
+            9.581052319001174,
+            7.390862458007177
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3438,7 +3828,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.056267160980497,
+          "latencies": [
+            9.856226509000408,
+            6.037555662012892
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3464,7 +3857,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.019451594009297,
+          "latencies": [
+            8.187393319007242,
+            6.636355436989106
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3490,7 +3886,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 14.678985033999197,
+          "latencies": [
+            9.30811629697564,
+            6.119643010984873
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3516,7 +3915,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.828095447999658,
+          "latencies": [
+            10.0225585619919,
+            6.446386627998436
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3542,7 +3944,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 7.714600036008051,
+          "latencies": [
+            9.047625308012357,
+            8.168288655986544
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3568,7 +3973,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 10.081686199991964,
+          "latencies": [
+            8.354002564999973,
+            6.124721567000961
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3594,7 +4002,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.748578066006303,
+          "latencies": [
+            10.85212480899645,
+            5.956271050992655
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3620,7 +4031,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 17.205745843006298,
+          "latencies": [
+            17.883396691002417,
+            16.898340996005572
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3646,7 +4060,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.831313591013895,
+          "latencies": [
+            9.878640103997895,
+            6.457864112016978
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3672,7 +4089,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 11.143682668014662,
+          "latencies": [
+            12.687386179022724,
+            8.85200596001232
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3698,7 +4118,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 10.59798994899029,
+          "latencies": [
+            11.503416847990593,
+            10.792892800003756
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3724,7 +4147,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 10.519333584001288,
+          "latencies": [
+            11.197879624000052,
+            8.24912045901874
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3750,7 +4176,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.7082624259928707,
+          "latencies": [
+            3.2055877719831187,
+            1.7228950350254308
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3776,7 +4205,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.6668287799984682,
+          "latencies": [
+            4.337026622000849,
+            2.1025421179947443
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3802,7 +4234,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.165687970002182,
+          "latencies": [
+            6.093291309982305,
+            2.3067706149886362
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3828,7 +4263,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.7572464930126444,
+          "latencies": [
+            3.661732826993102,
+            2.4063418750010896
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3844,7 +4282,10 @@
       "api_family_hint_accuracy": 0.5,
       "exact_match_accuracy": 0.45,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 11.284785591601395,
+      "mean_latency_s": 7.954728387675277,
+      "warm_p50_s": 8.177840987496893,
+      "warm_p95_s": 12.897933919871853,
+      "cold_start_s": 56.26015153399203,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -3884,7 +4325,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 23.126401311979862,
+          "latencies": [
+            3.279559867019998,
+            3.3512587590084877
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3910,7 +4354,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 18.031929044023855,
+          "latencies": [
+            24.13371300001745,
+            4.037617919995682
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3936,7 +4383,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 16.176072355010547,
+          "latencies": [
+            21.985182762990007,
+            5.7866467499989085
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3962,7 +4412,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 16.543599274998996,
+          "latencies": [
+            26.368779135023942,
+            5.581998787005432
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -3988,7 +4441,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 18.96506251199753,
+          "latencies": [
+            26.602090073021827,
+            4.405406213976676
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4014,7 +4470,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 16.18693399199401,
+          "latencies": [
+            24.12466971599497,
+            3.9695328579982743
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4040,7 +4499,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 16.047371560009196,
+          "latencies": [
+            26.233580986008747,
+            7.24072651899769
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4066,7 +4528,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 19.532908318011323,
+          "latencies": [
+            38.17807948298287,
+            4.113994020997779
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4092,7 +4557,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 19.622108256007778,
+          "latencies": [
+            23.03871280097519,
+            5.349591457983479
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4118,7 +4586,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 15.876638179004658,
+          "latencies": [
+            27.56410943798255,
+            5.32599871099228
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4144,7 +4615,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 17.417490633990383,
+          "latencies": [
+            20.38972775801085,
+            4.278195773018524
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4170,7 +4644,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 19.585162026021862,
+          "latencies": [
+            20.649324188008904,
+            2.1273195529938675
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -4196,7 +4673,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 17.985439183015842,
+          "latencies": [
+            24.570920964004472,
+            3.699238554982003
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4222,7 +4702,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 17.155049362016143,
+          "latencies": [
+            24.494165480020456,
+            4.175875355023891
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4248,7 +4731,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 16.186425798019627,
+          "latencies": [
+            28.191331882000668,
+            3.9856754310021643
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4274,7 +4760,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 18.533274370012805,
+          "latencies": [
+            27.00806370700593,
+            3.2190469650086015
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4300,7 +4789,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 17.332401382009266,
+          "latencies": [
+            28.402592232014285,
+            1.9797134159889538
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4326,7 +4818,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 14.347817215981195,
+          "latencies": [
+            27.260616298997775,
+            2.065039061999414
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4352,7 +4847,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 15.122403242014116,
+          "latencies": [
+            22.770341376017313,
+            4.392279146995861
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4378,7 +4876,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 18.47138065600302,
+          "latencies": [
+            27.85399156200583,
+            4.005455559992697
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4394,7 +4895,10 @@
       "api_family_hint_accuracy": 0.5,
       "exact_match_accuracy": 0.15,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 17.6122934336061,
+      "mean_latency_s": 14.404754088101617,
+      "warm_p50_s": 6.513686634498299,
+      "warm_p95_s": 28.201894899501347,
+      "cold_start_s": 22.657993575005094,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -4435,7 +4939,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 53.13117388199316,
+          "latencies": [
+            4.610239701985847,
+            4.360251770995092
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4461,7 +4968,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 43.78707647000556,
+          "latencies": [
+            64.05749519099481,
+            4.137108824012103
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4487,7 +4997,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 41.77736051098327,
+          "latencies": [
+            65.73524637398077,
+            4.643518386990763
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4513,7 +5026,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 42.14523829901009,
+          "latencies": [
+            81.66899623698555,
+            7.625496799009852
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4539,7 +5055,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 44.83482868401916,
+          "latencies": [
+            65.36896232198342,
+            6.022277381009189
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4565,7 +5084,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 40.43545131100109,
+          "latencies": [
+            72.88108972099144,
+            5.200669111014577
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4591,7 +5113,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 45.54725984099787,
+          "latencies": [
+            66.93824041300104,
+            6.482152862998191
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4617,7 +5142,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 42.72719422899536,
+          "latencies": [
+            72.22353537101299,
+            5.833293328993022
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4643,7 +5171,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 38.85156792998896,
+          "latencies": [
+            70.42008728001383,
+            5.461911039979896
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4669,7 +5200,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 43.62745789301698,
+          "latencies": [
+            66.94070495999767,
+            3.9858805449912325
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4695,7 +5229,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 43.17241774901049,
+          "latencies": [
+            53.34204285600572,
+            4.174315004987875
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4721,7 +5258,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 39.405421756993746,
+          "latencies": [
+            63.04287365599885,
+            4.6063380780105945
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -4747,7 +5287,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 46.240674213011516,
+          "latencies": [
+            64.49992797902087,
+            7.8086412039992865
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4773,7 +5316,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 42.29615858400939,
+          "latencies": [
+            61.364913780998904,
+            11.656706887995824
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4799,7 +5345,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 41.719659063994186,
+          "latencies": [
+            65.65129657299258,
+            5.842202670988627
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4825,7 +5374,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 44.68305346000125,
+          "latencies": [
+            66.26823827001499,
+            5.106333218980581
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4851,7 +5403,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 38.8150492660061,
+          "latencies": [
+            56.60187334998045,
+            3.35849206300918
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4877,7 +5432,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 42.270804417988984,
+          "latencies": [
+            45.80540953500895,
+            3.781692913005827
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4903,7 +5461,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 44.167024936003145,
+          "latencies": [
+            42.497944014990935,
+            3.3472224780125543
+          ],
           "intent_correct": false,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4929,7 +5490,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 40.26477319499827,
+          "latencies": [
+            46.52932764601428,
+            3.9426542349974625
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -4945,7 +5509,10 @@
       "api_family_hint_accuracy": 0.5,
       "exact_match_accuracy": 0.15,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 42.99498228460143,
+      "mean_latency_s": 32.59564010089889,
+      "warm_p50_s": 9.732674045997555,
+      "warm_p95_s": 72.2564130885119,
+      "cold_start_s": 75.64872678901884,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12
@@ -4986,7 +5553,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 38.197176659014076,
+          "latencies": [
+            2.175907338008983,
+            1.8240207629860379
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5012,7 +5582,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 5.182767418998992,
+          "latencies": [
+            5.18530299901613,
+            5.723992288985755
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5035,16 +5608,19 @@
             "needs_clarification": false,
             "clarification_question": null,
             "corpus_hint": "core",
-            "api_family_hint": "client-server"
+            "api_family_hint": null
           },
           "error": null,
-          "latency_s": 8.101424968976062,
+          "latencies": [
+            5.568950371001847,
+            6.062384958990151
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
           "corpus_hint_correct": true,
-          "api_family_hint_correct": true,
-          "exact_match": true
+          "api_family_hint_correct": false,
+          "exact_match": false
         },
         {
           "case_id": "matrix-004",
@@ -5064,7 +5640,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 4.7219786460045725,
+          "latencies": [
+            2.997411140007898,
+            4.442279645998497
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5090,7 +5669,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.127566070994362,
+          "latencies": [
+            8.201323171000695,
+            7.40471952399821
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5116,7 +5698,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.4991063839988783,
+          "latencies": [
+            3.3196706190065015,
+            1.8989373499935027
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5142,7 +5727,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.7228143569955137,
+          "latencies": [
+            5.303068405977683,
+            5.428876780992141
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5168,7 +5756,10 @@
             "api_family_hint": "push-gateway"
           },
           "error": null,
-          "latency_s": 10.506043653993402,
+          "latencies": [
+            8.560751885001082,
+            7.175265940983081
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5194,7 +5785,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.6827571620233357,
+          "latencies": [
+            3.3842338300019037,
+            1.7102872190007474
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5220,7 +5814,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.538587000977714,
+          "latencies": [
+            5.581869257992366,
+            4.5732099970045965
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5246,7 +5843,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.9892395479837433,
+          "latencies": [
+            3.7286686149891466,
+            2.1029409049951937
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5272,7 +5872,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 2.5435856739932206,
+          "latencies": [
+            3.2478261060023215,
+            2.015206197014777
+          ],
           "intent_correct": true,
           "needs_clarification_correct": false,
           "clarification_ok": false,
@@ -5294,15 +5897,18 @@
             "intent": "homeserver_inspection",
             "needs_clarification": false,
             "clarification_question": null,
-            "corpus_hint": null,
+            "corpus_hint": "core",
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 3.841777373017976,
+          "latencies": [
+            5.225100808980642,
+            4.739180698990822
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
-          "corpus_hint_correct": false,
+          "corpus_hint_correct": true,
           "api_family_hint_correct": false,
           "exact_match": false
         },
@@ -5324,7 +5930,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.5481641860096715,
+          "latencies": [
+            5.7457536769798025,
+            6.75232369400328
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5350,7 +5959,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.817689062998397,
+          "latencies": [
+            10.401764476991957,
+            6.520356141001685
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5376,7 +5988,10 @@
             "api_family_hint": "client-server"
           },
           "error": null,
-          "latency_s": 7.9607006890000775,
+          "latencies": [
+            8.805404890998034,
+            5.926306549983565
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5402,7 +6017,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.43037173099583,
+          "latencies": [
+            6.126690350007266,
+            7.066178976005176
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5428,7 +6046,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.363914654008113,
+          "latencies": [
+            6.358203342009801,
+            4.849864115996752
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5454,7 +6075,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 6.623850706993835,
+          "latencies": [
+            6.784693227004027,
+            9.153438178007491
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5480,7 +6104,10 @@
             "api_family_hint": null
           },
           "error": null,
-          "latency_s": 9.968244618008612,
+          "latencies": [
+            7.202323183009867,
+            5.345067943999311
+          ],
           "intent_correct": true,
           "needs_clarification_correct": true,
           "clarification_ok": true,
@@ -5492,11 +6119,14 @@
       "intent_accuracy": 1.0,
       "needs_clarification_accuracy": 0.95,
       "clarification_accuracy": 0.95,
-      "corpus_hint_accuracy": 0.6,
-      "api_family_hint_accuracy": 0.65,
-      "exact_match_accuracy": 0.4,
+      "corpus_hint_accuracy": 0.65,
+      "api_family_hint_accuracy": 0.6,
+      "exact_match_accuracy": 0.35,
       "valid_output_rate": 1.0,
-      "mean_latency_s": 7.6683880282493195,
+      "mean_latency_s": 5.365493889072968,
+      "warm_p50_s": 5.498913575996994,
+      "warm_p95_s": 8.822806555348505,
+      "cold_start_s": 37.1412499609869,
       "intent_confusion": {
         "matrix_question": {
           "matrix_question": 12

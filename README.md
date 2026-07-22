@@ -122,13 +122,18 @@ Two agent components are scored against a golden set (`data/questions.yaml`, 20 
 the deterministic offline harness in `evals/` (`uv run python -m evals {retrieval,router,report}`).
 Full results, methodology, and per-model tables are in **[docs/evaluation.md](docs/evaluation.md)**.
 
-- **Router node** (intent + hint classification, swept across 10 generation models): the
-  strongest routers — `qwen3:4b-instruct` and `granite3.3:2b` — reach **100% intent accuracy**,
-  while the speed-chosen default `granite3.1-moe:1b` scores only 65%; every model returned valid
-  structured output. This flags a **quality-vs-latency trade-off** the speed-only benchmark could
-  not surface.
-- **Retrieval subgraph** (embedding-bound; `top_k`/threshold sweep over the 11 retrieval cases):
-  **hit@k = 100%** and recall ≈ 0.92 at the calibrated 0.3 threshold, with all 11 cases graded
-  `strong`. Recall is flat from k=3 to k=10 (the gold section is in the top few hits), the router's
-  soft hints add ~9 points of recall, and raising the threshold to 0.4–0.5 sharply drops real
-  evidence — confirming the 0.3 calibration.
+- **Router node** (intent + hint classification, swept across 10 generation models; warm CPU
+  latency measured with a discarded warm-up + repeated runs, cold-start reported separately):
+  highest measured quality is `qwen3:4b-instruct` (**100% intent**, 45% exact, warm p50 8.2s);
+  the best quality/latency trade-off is `granite3.3:2b` (also **100% intent**, warm p50 5.5s),
+  while the speed-chosen default `granite3.1-moe:1b` scores only **65% intent** despite the
+  fastest p50 (0.9s). Every model returned valid structured output. This surfaces a
+  **quality-vs-latency trade-off** the speed-only benchmark could not, and shows cold-start
+  (12–76s) dominates first-call latency on CPU.
+- **Retrieval subgraph** (embedding-bound; `top_k`/threshold/hints sweep over the 11 retrieval
+  cases): **hit@k = 100%** and recall ≈ 0.92 at the calibrated 0.3 threshold. Recall is flat from
+  k=3 to k=10 (the gold section is in the top few hits), correct golden hints add ~9 points of
+  recall, and raising the threshold to 0.4–0.5 sharply drops real evidence — confirming the 0.3
+  calibration. The runtime grader marks all 11 cases `strong`, but golden-set scoring exposes
+  incomplete evidence in four (matrix-004/006/007/011): the score-based grader detects empty
+  retrieval, not semantic completeness.

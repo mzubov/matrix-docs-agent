@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from evals.retrieval_eval import RetrievalConfigResult, SubgraphCaseResult
+from evals.retrieval_eval import RetrievalCaseResult, RetrievalConfigResult, SubgraphCaseResult
 from evals.router_eval import RouterModelResult
 
 
@@ -66,19 +66,45 @@ def _table(header: list[str], rows: list[list[str]]) -> str:
 
 
 def _best_router(models: list[RouterModelResult]) -> RouterModelResult | None:
-    """Best model: highest intent accuracy, then exact-match, then lower latency."""
+    """Highest measured quality: intent accuracy, then exact-match, then faster p50."""
     if not models:
         return None
     return max(
         models,
-        key=lambda m: (m.intent_accuracy, m.exact_match_accuracy, -m.mean_latency_s),
+        key=lambda m: (m.intent_accuracy, m.exact_match_accuracy, -m.warm_p50_s),
     )
+
+
+def _best_tradeoff(models: list[RouterModelResult]) -> RouterModelResult | None:
+    """Best quality/latency trade-off: fastest p50 among the top intent-accuracy tier."""
+    if not models:
+        return None
+    top_intent = max(m.intent_accuracy for m in models)
+    tier = [m for m in models if m.intent_accuracy == top_intent]
+    return min(tier, key=lambda m: m.warm_p50_s)
+
+
+def _clarification_summary(models: list[RouterModelResult]) -> tuple[str | None, int, int]:
+    """The single clarification case id, and how many models flagged it + asked a question."""
+    clarify_id: str | None = None
+    passed = 0
+    for model in models:
+        for case in model.cases:
+            if case.expected.needs_clarification:
+                clarify_id = case.case_id
+                passed += int(case.clarification_ok)
+                break
+    return clarify_id, passed, len(models)
+
+
+def _cold(model: RouterModelResult) -> str:
+    return f"{model.cold_start_s:.1f}" if model.cold_start_s is not None else "n/a"
 
 
 def render_router_section(artifact: RouterArtifact) -> str:
     models = sorted(
         artifact.models,
-        key=lambda m: (m.intent_accuracy, m.exact_match_accuracy, -m.mean_latency_s),
+        key=lambda m: (m.intent_accuracy, m.exact_match_accuracy, -m.warm_p50_s),
         reverse=True,
     )
     rows = [
@@ -89,8 +115,10 @@ def render_router_section(artifact: RouterArtifact) -> str:
             _pct(m.valid_output_rate),
             _pct(m.corpus_hint_accuracy),
             _pct(m.api_family_hint_accuracy),
-            _pct(m.clarification_accuracy),
-            f"{m.mean_latency_s:.2f}",
+            _pct(m.needs_clarification_accuracy),
+            f"{m.warm_p50_s:.2f}",
+            f"{m.warm_p95_s:.2f}",
+            _cold(m),
         ]
         for m in models
     ]
@@ -102,31 +130,55 @@ def render_router_section(artifact: RouterArtifact) -> str:
             "Valid output",
             "Corpus hint",
             "API hint",
-            "Clarify",
-            "Mean latency (s)",
+            "Clarify flag",
+            "Warm p50 (s)",
+            "Warm p95 (s)",
+            "Cold start (s)",
         ],
         rows,
     )
     best = _best_router(models)
+    tradeoff = _best_tradeoff(models)
+    clarify_id, clarify_passed, model_count = _clarification_summary(models)
     lines = [
         "## Router node evaluation",
         "",
         f"Classified all **{artifact.dataset.total_cases}** golden cases with each of "
         f"**{len(models)}** generation models. *Intent acc* is the primary metric "
         "(the routing decision that changes the agent's path); *exact match* additionally "
-        "requires the clarification flag/question and both soft hints to match. "
-        "*Valid output* is the share of cases where the model returned parseable "
-        "structured output.",
+        "requires the clarification flag/question and both soft hints to match. *Valid output* "
+        "is the share of cases returning parseable structured output. *Corpus/API hint* accuracy "
+        "is exact-equality against the golden hints — the soft, best-effort part of the decision. "
+        "Latency is CPU, warm: one discarded warm-up per model (its time reported as *cold "
+        "start*), then several timed runs per case reported as p50/p95.",
         "",
         table,
         "",
     ]
+    if best is not None and tradeoff is not None:
+        lines.append(
+            f"**Highest measured quality: `{best.model}`** — {_pct(best.intent_accuracy)} intent "
+            f"accuracy, {_pct(best.exact_match_accuracy)} exact match (warm p50 "
+            f"{best.warm_p50_s:.2f}s)."
+        )
+        if tradeoff.model != best.model:
+            lines.append(
+                f"**Best quality/latency trade-off: `{tradeoff.model}`** — same "
+                f"{_pct(tradeoff.intent_accuracy)} intent accuracy at a faster warm p50 "
+                f"({tradeoff.warm_p50_s:.2f}s vs {best.warm_p50_s:.2f}s)."
+            )
+        lines.append("")
+    if clarify_id is not None:
+        lines += [
+            f"Clarification behaviour is exercised by a **single** case (`{clarify_id}`): "
+            f"{clarify_passed}/{model_count} models both raised the clarification flag and returned "
+            "a non-empty question. This is a smoke test, not a robust clarification evaluation — "
+            "the *Clarify flag* column above is the clarification-flag accuracy over all cases "
+            "(dominated by the many cases that should **not** clarify).",
+            "",
+        ]
     if best is not None:
         lines += [
-            f"**Best model: `{best.model}`** — intent accuracy {_pct(best.intent_accuracy)}, "
-            f"exact match {_pct(best.exact_match_accuracy)}, mean latency "
-            f"{best.mean_latency_s:.2f}s.",
-            "",
             f"Intent confusion for `{best.model}` (rows = expected, columns = predicted):",
             "",
             _confusion_table(best),
@@ -152,13 +204,45 @@ def _confusion_table(model: RouterModelResult) -> str:
     return _table(header, rows)
 
 
+def _baseline_config(artifact: RetrievalArtifact) -> RetrievalConfigResult | None:
+    for config in artifact.configs:
+        if config.top_k == 5 and config.threshold == 0.3 and config.use_hints:
+            return config
+    return None
+
+
+def _case_diagnostic(case: RetrievalCaseResult) -> str:
+    if case.recall < 1.0 and case.facts_overlap == 0.0:
+        return "Required section missing and no matched-fact coverage."
+    if case.recall < 1.0:
+        return (
+            f"Only part of the gold evidence retrieved (recall {case.recall:.2f}) — "
+            "a required section was not returned."
+        )
+    if case.facts_overlap == 0.0:
+        return (
+            "Gold section matched but its required facts are absent from the retrieved "
+            "chunk text — section-level match is permissive, or the fact sits in a "
+            "neighbouring chunk."
+        )
+    return "Gold section matched, but only partial required-fact coverage."
+
+
+def _weak_cases_table(config: RetrievalConfigResult) -> str | None:
+    weak = [c for c in config.cases if c.recall < 1.0 or c.facts_overlap < 1.0]
+    if not weak:
+        return None
+    rows = [[c.case_id, _num(c.recall), _num(c.facts_overlap), _case_diagnostic(c)] for c in weak]
+    return _table(["Case", "Recall@k", "Facts overlap", "Diagnostic"], rows)
+
+
 def render_retrieval_section(artifact: RetrievalArtifact) -> str:
     config_rows = [
         [
             c.label,
             str(c.top_k),
             _num(c.threshold),
-            "yes" if c.use_hints else "no",
+            "golden" if c.use_hints else "none",
             _pct(c.mean_hit),
             _num(c.mean_recall),
             _num(c.mean_precision),
@@ -197,17 +281,50 @@ def render_retrieval_section(artifact: RetrievalArtifact) -> str:
         "the built index, not the generation model, so there is no model sweep here — instead "
         "the `top_k` and relevance `threshold` knobs are swept over the "
         f"**{artifact.dataset.retrieval_cases}** retrieval-evaluated cases. A retrieved chunk "
-        "matches a gold entry when its source path and heading section both match; *facts "
-        "overlap* is a deterministic keyword-overlap proxy over the matched evidence (no LLM "
-        "judge).",
+        "matches a gold entry when its source path and heading section both match. Two caveats "
+        "on the metrics: *Precision@k* is **section-match** precision (a chunk on the right "
+        "section counts as relevant even if that particular chunk lacks the required fact), and "
+        "the hinted configs use the **golden** corpus/API-family hints — an upper bound a real "
+        "router only approximates. Treat **Recall@k** and **facts overlap** (a deterministic "
+        "keyword-overlap proxy, no LLM judge) as the primary signals.",
         "",
         config_table,
         "",
-        f"**Real RAG subgraph verdict** (default settings: k={artifact.subgraph.top_k}, "
+    ]
+
+    baseline = _baseline_config(artifact)
+    if baseline is not None:
+        weak_table = _weak_cases_table(baseline)
+        if weak_table is not None:
+            lines += [
+                "**Weak retrieval cases** (baseline k=5, threshold=0.3, golden hints) — where "
+                "the golden-set score exposes incomplete evidence the aggregate hides:",
+                "",
+                weak_table,
+                "",
+            ]
+    baseline_gap = (
+        f"recall {_num(baseline.mean_recall)}, facts overlap {_num(baseline.mean_facts_overlap)} "
+        "at baseline"
+        if baseline is not None
+        else "incomplete evidence in several cases"
+    )
+
+    lines += [
+        "### Runtime retrieval self-assessment",
+        "",
+        f"The RAG subgraph's own deterministic grader (default settings: k={artifact.subgraph.top_k}, "
         f"threshold={artifact.subgraph.threshold}, max_attempts={artifact.subgraph.max_attempts}) "
-        f"— {strong}/{total} cases graded `strong`:",
+        f"marked **{strong}/{total}** cases `strong`. Because the evaluation invokes it without an "
+        "`expected_kind`, `strong` here means only *at least one chunk cleared the 0.3 similarity "
+        "threshold* — not that the evidence is correct or complete:",
         "",
         subgraph_table,
+        "",
+        "So the runtime grader classified **every** case as strong, yet the golden-set evaluation "
+        f"found incomplete evidence in several ({baseline_gap}). The score-based grader is a good "
+        "**empty-retrieval detector**, but it is not a measure of semantic completeness — which is "
+        "exactly what the offline golden-set scoring adds.",
         "",
     ]
     return "\n".join(lines)
@@ -259,11 +376,19 @@ def render_findings(router: RouterArtifact | None, retrieval: RetrievalArtifact 
 
     if router is not None and router.models:
         best = _best_router(list(router.models))
+        tradeoff = _best_tradeoff(list(router.models))
         if best is not None:
             bullets.append(
-                f"**Router — best model:** `{best.model}` at {_pct(best.intent_accuracy)} "
-                f"intent accuracy ({_pct(best.exact_match_accuracy)} exact match), "
-                f"{best.mean_latency_s:.2f}s mean latency."
+                f"**Router — highest measured quality:** `{best.model}` at "
+                f"{_pct(best.intent_accuracy)} intent accuracy "
+                f"({_pct(best.exact_match_accuracy)} exact match), warm p50 {best.warm_p50_s:.2f}s."
+            )
+        if best is not None and tradeoff is not None and tradeoff.model != best.model:
+            bullets.append(
+                f"**Router — best quality/latency trade-off:** `{tradeoff.model}` matches the top "
+                f"{_pct(tradeoff.intent_accuracy)} intent accuracy at a faster warm p50 "
+                f"({tradeoff.warm_p50_s:.2f}s vs {best.warm_p50_s:.2f}s) — the trade-off the "
+                "speed-only benchmark could not surface."
             )
         unreliable = [m for m in router.models if m.valid_output_rate < 1.0]
         if unreliable:
@@ -293,9 +418,11 @@ def render_findings(router: RouterArtifact | None, retrieval: RetrievalArtifact 
         if baseline is not None and no_hints is not None:
             delta = baseline.mean_recall - no_hints.mean_recall
             bullets.append(
-                f"**Retrieval — soft hints help:** the router's corpus/api-family hints lift "
-                f"recall from {_num(no_hints.mean_recall)} to {_num(baseline.mean_recall)} "
-                f"(+{_num(delta)}), which ties retrieval quality back to router accuracy."
+                "**Retrieval — correct hints help:** correctly supplied **golden** "
+                "corpus/api-family hints lift recall from "
+                f"{_num(no_hints.mean_recall)} to {_num(baseline.mean_recall)} (+{_num(delta)}). "
+                "This shows correct hints improve retrieval; it is an upper bound, since the best "
+                "router only reaches ~50% API-hint accuracy, so the live gain will be smaller."
             )
         threshold_configs = [c for c in retrieval.configs if c.top_k == 5 and c.use_hints]
         if threshold_configs:

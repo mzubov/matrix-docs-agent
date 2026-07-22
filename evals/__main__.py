@@ -90,6 +90,8 @@ def router(
     models: list[str] = typer.Option(
         DEFAULT_ROUTER_MODELS, "--model", help="Generation models to sweep (repeatable)."
     ),
+    repeats: int = typer.Option(3, help="Warm timed runs per case (latency stability)."),
+    warmup: bool = typer.Option(True, help="Time one discarded warm-up call as cold-start."),
     ollama_url: str | None = typer.Option(None, help="Override OLLAMA_BASE_URL."),
 ) -> None:
     """Sweep the router node across models and write ``router_results.json``."""
@@ -101,23 +103,32 @@ def router(
             settings = settings.model_copy(update={"ollama_base_url": ollama_url})
         return build_chat_model(settings)
 
-    log.info("router_eval_start models=%d cases=%d", len(models), len(cases))
+    log.info(
+        "router_eval_start models=%d cases=%d repeats=%d warmup=%s",
+        len(models),
+        len(cases),
+        repeats,
+        warmup,
+    )
     results = asyncio.run(
         sweep_router(
             models,
             cases,
             model_factory=_factory,
             on_model=lambda name: log.info("router_eval_model model=%s", name),
+            repeats=repeats,
+            warmup=warmup,
         )
     )
     artifact = RouterArtifact(generated_at=_now(), dataset=_dataset_info(dataset), models=results)
     path = output_dir / ROUTER_ARTIFACT
     _write_json(path, artifact)
-    for m in sorted(results, key=lambda r: r.intent_accuracy, reverse=True):
+    for m in sorted(results, key=lambda r: (r.intent_accuracy, -r.warm_p50_s), reverse=True):
+        cold = f"{m.cold_start_s:5.1f}s" if m.cold_start_s is not None else "   n/a"
         typer.echo(
             f"{m.model:24s} intent={m.intent_accuracy:6.1%} "
             f"exact={m.exact_match_accuracy:6.1%} valid={m.valid_output_rate:6.1%} "
-            f"lat={m.mean_latency_s:5.2f}s"
+            f"p50={m.warm_p50_s:5.2f}s p95={m.warm_p95_s:5.2f}s cold={cold}"
         )
     typer.echo(f"Wrote {path}")
 

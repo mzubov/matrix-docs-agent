@@ -9,6 +9,7 @@ from evals.metrics import (
     hit_at_k,
     mean,
     mrr,
+    percentile,
     precision_at_k,
     recall_at_k,
 )
@@ -63,6 +64,15 @@ def test_accuracy_and_mean() -> None:
     assert accuracy([]) == 0.0
     assert mean([1.0, 0.0, 0.5]) == 0.5
     assert mean([]) == 0.0
+
+
+def test_percentile_interpolates() -> None:
+    values = [1.0, 2.0, 3.0, 4.0]
+    assert percentile(values, 50) == 2.5
+    assert percentile(values, 0) == 1.0
+    assert percentile(values, 100) == 4.0
+    assert percentile([5.0], 95) == 5.0
+    assert percentile([], 50) == 0.0
 
 
 def test_confusion_matrix_counts_expected_vs_predicted() -> None:

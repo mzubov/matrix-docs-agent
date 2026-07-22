@@ -6,8 +6,13 @@ autonomous-decision node and it runs on the generation model, so this is where t
 golden case (single-turn) and score the structured decision against the expected
 ``router`` block: intent, the clarification flag/question, and the soft corpus /
 api-family hints. Per-model we also record the **valid-structured-output rate**
-(small models sometimes emit unparseable output — recorded, never fatal) and mean
-per-call latency.
+(small models sometimes emit unparseable output — recorded, never fatal).
+
+Latency is measured carefully so cold model loading does not distort the averages:
+one warm-up call per model is timed as the **cold-start** cost and discarded, then
+each case is classified ``repeats`` times and the **warm** distribution is reported
+as p50/p95 (a single run per case with the model temperature at 0.1 is not a
+reliable latency estimate).
 
 Both the model and the cases are injected, so the aggregation logic is unit-tested
 with a canned fake and no Ollama.
@@ -28,21 +33,25 @@ from matrix_docs_agent.config import AgentSettings
 from matrix_docs_agent.infrastructure.llm import build_chat_model
 
 from evals.dataset import CLARIFICATION_REQUIRED, EvalCase, RouterExpectation
-from evals.metrics import confusion_matrix, mean
+from evals.metrics import confusion_matrix, mean, percentile
 
 #: Label used for a failed/unparseable structured call in the intent confusion map.
 ERROR_LABEL = "ERROR"
 
 
 class RouterCaseResult(BaseModel):
-    """Scored outcome of routing one case with one model."""
+    """Scored outcome of routing one case with one model.
+
+    ``latencies`` holds every warm timing for the case (``repeats`` of them); the
+    decision scored is the first repeat's.
+    """
 
     case_id: str
     question: str
     expected: RouterExpectation
     predicted: RouteDecision | None = None
     error: str | None = None
-    latency_s: float = 0.0
+    latencies: list[float] = Field(default_factory=list)
     intent_correct: bool = False
     needs_clarification_correct: bool = False
     clarification_ok: bool = False
@@ -63,7 +72,12 @@ class RouterModelResult(BaseModel):
     api_family_hint_accuracy: float = 0.0
     exact_match_accuracy: float = 0.0
     valid_output_rate: float = 0.0
+    #: Warm latency (cold-start warm-up excluded), over all case repeats.
     mean_latency_s: float = 0.0
+    warm_p50_s: float = 0.0
+    warm_p95_s: float = 0.0
+    #: One timed warm-up call per model; captures the model-load cost separately.
+    cold_start_s: float | None = None
     intent_confusion: dict[str, dict[str, int]] = Field(default_factory=dict)
 
 
@@ -85,7 +99,7 @@ def score_case(
     predicted: RouteDecision | None,
     *,
     error: str | None,
-    latency_s: float,
+    latencies: list[float],
 ) -> RouterCaseResult:
     """Compare one prediction against the case's expected router block."""
     expected = case.router
@@ -102,7 +116,7 @@ def score_case(
         expected=expected,
         predicted=predicted,
         error=error,
-        latency_s=latency_s,
+        latencies=latencies,
         intent_correct=intent_correct,
         needs_clarification_correct=needs_clar,
         clarification_ok=clar_ok,
@@ -112,19 +126,39 @@ def score_case(
     )
 
 
-async def run_router_case(model: BaseChatModel, case: EvalCase) -> RouterCaseResult:
-    """Classify a single case, timing the call and capturing any failure."""
+async def _timed_classify(
+    model: BaseChatModel, question: str
+) -> tuple[RouteDecision | None, str | None, float]:
+    """One timed structured call; returns (decision, error, latency_s)."""
     start = time.perf_counter()
     try:
-        decision = await classify_route(model, [HumanMessage(content=case.question)])
-        latency = time.perf_counter() - start
-        return score_case(case, decision, error=None, latency_s=latency)
+        decision = await classify_route(model, [HumanMessage(content=question)])
+        return decision, None, time.perf_counter() - start
     except Exception as exc:  # noqa: BLE001 - a bad structured output is a recorded result
-        latency = time.perf_counter() - start
-        return score_case(case, None, error=f"{type(exc).__name__}: {exc}", latency_s=latency)
+        return None, f"{type(exc).__name__}: {exc}", time.perf_counter() - start
 
 
-def _aggregate(model_name: str, results: list[RouterCaseResult]) -> RouterModelResult:
+async def run_router_case(
+    model: BaseChatModel, case: EvalCase, *, repeats: int = 1
+) -> RouterCaseResult:
+    """Classify a case ``repeats`` times; score the first run, time all of them.
+
+    A failing first call is recorded and not repeated (a broken structured call has
+    no meaningful latency distribution).
+    """
+    decision, error, first_latency = await _timed_classify(model, case.question)
+    latencies = [first_latency]
+    if error is None:
+        for _ in range(max(1, repeats) - 1):
+            _, _, latency = await _timed_classify(model, case.question)
+            latencies.append(latency)
+    return score_case(case, decision, error=error, latencies=latencies)
+
+
+def _aggregate(
+    model_name: str, results: list[RouterCaseResult], *, cold_start_s: float | None
+) -> RouterModelResult:
+    warm_latencies = [latency for r in results for latency in r.latencies]
     return RouterModelResult(
         model=model_name,
         cases=results,
@@ -135,7 +169,10 @@ def _aggregate(model_name: str, results: list[RouterCaseResult]) -> RouterModelR
         api_family_hint_accuracy=mean([r.api_family_hint_correct for r in results]),
         exact_match_accuracy=mean([r.exact_match for r in results]),
         valid_output_rate=mean([r.error is None for r in results]),
-        mean_latency_s=mean([r.latency_s for r in results]),
+        mean_latency_s=mean(warm_latencies),
+        warm_p50_s=percentile(warm_latencies, 50),
+        warm_p95_s=percentile(warm_latencies, 95),
+        cold_start_s=cold_start_s,
         intent_confusion=confusion_matrix(
             [
                 (
@@ -149,11 +186,23 @@ def _aggregate(model_name: str, results: list[RouterCaseResult]) -> RouterModelR
 
 
 async def evaluate_router_model(
-    model: BaseChatModel, cases: Sequence[EvalCase], *, model_name: str
+    model: BaseChatModel,
+    cases: Sequence[EvalCase],
+    *,
+    model_name: str,
+    repeats: int = 1,
+    warmup: bool = False,
 ) -> RouterModelResult:
-    """Run and aggregate the router evaluation for one already-built model."""
-    results = [await run_router_case(model, case) for case in cases]
-    return _aggregate(model_name, results)
+    """Run and aggregate the router evaluation for one already-built model.
+
+    When ``warmup`` is set, one initial call is timed as ``cold_start_s`` and its
+    result discarded, so the reported warm latencies exclude model-load cost.
+    """
+    cold_start_s: float | None = None
+    if warmup and cases:
+        _, _, cold_start_s = await _timed_classify(model, cases[0].question)
+    results = [await run_router_case(model, case, repeats=repeats) for case in cases]
+    return _aggregate(model_name, results, cold_start_s=cold_start_s)
 
 
 def _default_model_factory(model_name: str) -> BaseChatModel:
@@ -166,17 +215,24 @@ async def sweep_router(
     *,
     model_factory: Callable[[str], BaseChatModel] = _default_model_factory,
     on_model: Callable[[str], None] | None = None,
+    repeats: int = 1,
+    warmup: bool = False,
 ) -> list[RouterModelResult]:
     """Evaluate the router across several models.
 
     ``model_factory`` builds a chat model from its name (defaults to a real
     ``ChatOllama`` via ``build_chat_model``); tests inject a factory returning
-    canned fakes. ``on_model`` is an optional progress callback.
+    canned fakes. ``on_model`` is an optional progress callback. ``repeats`` and
+    ``warmup`` control the latency measurement (see ``evaluate_router_model``).
     """
     sweep: list[RouterModelResult] = []
     for name in model_names:
         if on_model is not None:
             on_model(name)
         model = model_factory(name)
-        sweep.append(await evaluate_router_model(model, cases, model_name=name))
+        sweep.append(
+            await evaluate_router_model(
+                model, cases, model_name=name, repeats=repeats, warmup=warmup
+            )
+        )
     return sweep
